@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>ULTIMATE BILLIONAIRE EMPIRE TYCOON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #060913;
+    --bg-navy: #0b1222;
+    --bg-card: rgba(16, 25, 46, 0.85);
+    --bg-card-solid: #111b33;
+    --bg-elevated: #182544;
+    --border-gold: rgba(212, 175, 55, 0.32);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --gold: #f5c542;
+    --gold-bright: #fde047;
+    --gold-dark: #b8860b;
+    --emerald: #10b981;
+    --emerald-bright: #34d399;
+    --crimson: #ef4444;
+    --blue-accent: #38bdf8;
+    --purple-accent: #a855f7;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 0%, #13203d 0%, var(--bg-deep) 65%);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  /* App Shell */
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    background: linear-gradient(180deg, rgba(11,18,34,0.92) 0%, rgba(6,9,19,0.98) 100%);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+  }
+
+  @media (min-width: 900px) {
+    #app {
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+  }
+
+  /* Top Header */
+  .top-bar {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(11, 18, 34, 0.94));
+    border-bottom: 1px solid var(--border-gold);
+    padding: 10px 14px 8px;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-crest {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: #060913;
+    font-weight: 800;
+    box-shadow: 0 0 12px rgba(245, 197, 66, 0.45);
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    background: linear-gradient(90deg, #fff6d1, var(--gold), #e5a922);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pill-badge.gold {
+    background: rgba(245, 197, 66, 0.14);
+    border-color: rgba(245, 197, 66, 0.4);
+    color: var(--gold-bright);
+  }
+  .pill-badge.bull {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: var(--emerald-bright);
+  }
+  .pill-badge.bear {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+  }
+
+  .stats-hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hud-box {
+    background: rgba(6, 9, 19, 0.72);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hud-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .hud-val {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .val-cash { color: var(--emerald-bright); }
+  .val-worth { color: var(--gold-bright); }
+  .val-rate { color: var(--blue-accent); }
+  .val-neg { color: var(--crimson); }
+
+  /* Ticker */
+  .news-ticker {
+    background: rgba(245, 197, 66, 0.08);
+    border-bottom: 1px solid rgba(245, 197, 66, 0.18);
+    padding: 5px 14px;
+    font-size: 0.72rem;
+    color: #fde68a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .ticker-tag {
+    background: var(--gold);
+    color: #060913;
+    font-weight: 800;
+    font-size: 0.6rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .ticker-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Main Scrollable Content */
+  .main-viewport {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 14px 24px;
+    scroll-behavior: smooth;
+  }
+  .main-viewport::-webkit-scrollbar { width: 5px; }
+  .main-viewport::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 10px; }
+
+  .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Components */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 14px 0 10px;
+  }
+  .section-header:first-child { margin-top: 2px; }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .card.gold-border { border-color: var(--border-gold); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  /* Sub-tabs */
+  .sub-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .sub-tab-btn {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sub-tab-btn.active {
+    background: linear-gradient(135deg, rgba(245,197,66,0.22), rgba(184,134,11,0.22));
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.1s, opacity 0.2s, filter 0.2s;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.96); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(0.6); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-bright), #d99b16);
+    color: #090d16;
+    box-shadow: 0 3px 12px rgba(245, 197, 66, 0.28);
+  }
+  .btn-emerald {
+    background: linear-gradient(135deg, var(--emerald-bright), #059669);
+    color: #03150e;
+    box-shadow: 0 3px 12px rgba(16, 185, 129, 0.25);
+  }
+  .btn-crimson {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+    color: #fff;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.07);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+  }
+  .btn-blue {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #03131f;
+  }
+  .btn-sm { padding: 6px 9px; font-size: 0.72rem; border-radius: 8px; }
+  .btn-block { width: 100%; }
+
+  /* HOME: Tapper Arena */
+  .tap-arena {
+    position: relative;
+    background: radial-gradient(circle at center, rgba(245, 197, 66, 0.14) 0%, rgba(11, 18, 34, 0.6) 70%);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    padding: 18px 14px;
+    text-align: center;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .lifestyle-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(6, 9, 19, 0.75);
+    border: 1px solid var(--border-gold);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 10px;
+  }
+
+  .tap-btn-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto 14px;
+    width: 186px;
+    height: 186px;
+  }
+
+  .tap-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px dashed rgba(245, 197, 66, 0.35);
+    animation: spinSlow 24s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .tap-coin-btn {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 4px solid #fef08a;
+    background: radial-gradient(circle at 32% 28%, #fef9c3 0%, #f5c542 35%, #b8860b 85%, #785305 100%);
+    box-shadow:
+      0 0 35px rgba(245, 197, 66, 0.45),
+      inset 0 6px 14px rgba(255, 255, 255, 0.65),
+      inset 0 -10px 18px rgba(85, 55, 0, 0.75);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.06s cubic-bezier(0.2, 0.8, 0.2, 1);
+    touch-action: manipulation;
+  }
+  .tap-coin-btn:active, .tap-coin-btn.pressed {
+    transform: scale(0.92);
+    box-shadow: 0 0 50px rgba(253, 224, 71, 0.75), inset 0 4px 10px rgba(255,255,255,0.5);
+  }
+
+  .tap-coin-symbol {
+    font-family: var(--font-display);
+    font-size: 3.4rem;
+    font-weight: 800;
+    color: #3f2800;
+    text-shadow: 0 1px 0 rgba(255, 248, 200, 0.6);
+    line-height: 1;
+  }
+  .tap-coin-sub {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #4a3000;
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+  }
+
+  .combo-bar-wrap {
+    max-width: 280px;
+    margin: 0 auto 10px;
+  }
+  .combo-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald), var(--gold-bright));
+    border-radius: 999px;
+    transition: width 0.15s ease;
+  }
+
+  .floating-reward {
+    position: fixed;
+    pointer-events: none;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--emerald-bright);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    z-index: 999;
+    animation: floatUp 0.85s ease-out forwards;
+  }
+  .floating-reward.crit {
+    color: var(--gold-bright);
+    font-size: 1.35rem;
+    text-shadow: 0 0 12px rgba(245, 197, 66, 0.9);
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+    30% { transform: translate(-50%, -22px) scale(1.12); }
+    100% { opacity: 0; transform: translate(-50%, -75px) scale(0.95); }
+  }
+
+  /* Item Row Layout */
+  .entity-head {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .entity-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(245, 197, 66, 0.16), rgba(15, 23, 42, 0.9));
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+  }
+  .entity-info { flex: 1; min-width: 0; }
+  .entity-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .entity-name {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .entity-count {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--blue-accent);
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .entity-meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .entity-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 9px 0;
+    background: rgba(6, 9, 19, 0.55);
+    padding: 7px 8px;
+    border-radius: 9px;
+    font-size: 0.68rem;
+  }
+  .stat-cell span { display: block; color: var(--text-muted); font-size: 0.62rem; }
+  .stat-cell strong { font-family: var(--font-mono); font-size: 0.75rem; }
+
+  .entity-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .entity-actions .btn { flex: 1; min-width: 90px; }
+
+  /* Chart Canvas */
+  .chart-box {
+    background: #060a14;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px 0;
+  }
+  canvas#marketChart {
+    width: 100%;
+    height: 170px;
+    display: block;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    flex-shrink: 0;
+    background: rgba(9, 14, 28, 0.97);
+    border-top: 1px solid var(--border-gold);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 4px 2px calc(4px + var(--safe-bottom));
+    z-index: 30;
+    backdrop-filter: blur(14px);
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 2px;
+    cursor: pointer;
+    gap: 2px;
+    position: relative;
+    transition: color 0.18s;
+  }
+  .nav-btn .nav-ico { font-size: 1.15rem; line-height: 1.1; }
+  .nav-btn .nav-lbl { font-size: 0.56rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+  .nav-btn.active { color: var(--gold-bright); }
+  .nav-btn.active::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 24px;
+    height: 3px;
+    background: var(--gold-bright);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .nav-dot {
+    position: absolute;
+    top: 3px;
+    right: 18%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald-bright);
+    box-shadow: 0 0 6px var(--emerald);
+  }
+
+  /* Modals & Toasts */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 14, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: linear-gradient(160deg, #131e38, #090e1c);
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    animation: popIn 0.2s ease;
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    color: var(--gold-bright);
+    margin: 0 0 8px;
+  }
+  .modal-body {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .toast-stack {
+    position: fixed;
+    top: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    width: 90%;
+    max-width: 380px;
+  }
+  .toast {
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid var(--gold);
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    animation: toastIn 0.25s ease;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Showcase & Financial Table */
+  .kv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.8rem;
+  }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-row strong { font-family: var(--font-mono); }
+
+  .badge-owned {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: var(--emerald-bright);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <!-- TOP HEADER -->
+  <header class="top-bar">
+    <div class="brand-row">
+      <div class="brand-title">
+        <div class="brand-crest">👑</div>
+        <div>
+          <div class="brand-name">ULTIMATE BILLIONAIRE</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span id="marketBadge" class="pill-badge bull" onclick="switchTab('investments')">📈 BULL MARKET</span>
+        <span id="prestigeBadge" class="pill-badge gold" onclick="switchTab('profile')">⚡ x1.00</span>
+        <span id="soundToggle" class="pill-badge" onclick="toggleSound()">🔊</span>
+      </div>
+    </div>
+    <div class="stats-hud">
+      <div class="hud-box">
+        <span class="hud-label">Available Cash</span>
+        <span id="hudCash" class="hud-val val-cash">$0.00</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Net Worth</span>
+        <span id="hudNetWorth" class="hud-val val-worth">$0.00</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Net Profit / Sec</span>
+        <span id="hudIncome" class="hud-val val-rate">+$0.00/s</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE FINANCIAL NEWS TICKER -->
+  <div class="news-ticker">
+    <span class="ticker-tag">NEWS</span>
+    <span id="newsTickerText" class="ticker-text">Welcome to Ultimate Billionaire Empire Tycoon! Start tapping to earn your first capital.</span>
+  </div>
+
+  <!-- MAIN SCROLLABLE AREA -->
+  <main class="main-viewport" id="mainViewport">
+
+    <!-- 1. HOME TAB -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="tap-arena">
+        <div class="lifestyle-banner" id="homeLifestyleBadge">🏚️ Street Hustler • Small Town</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);">
+          Tap Earnings: <strong id="homeTapPower" style="color:var(--gold-bright);font-family:var(--font-mono);">$1.00</strong>
+          &nbsp;|&nbsp; Auto-Tap: <strong id="homeAutoTap" style="color:var(--emerald-bright);font-family:var(--font-mono);">0/s</strong>
+        </div>
+
+        <div class="tap-btn-wrap">
+          <div class="tap-ring"></div>
+          <button id="tapCoinBtn" class="tap-coin-btn" aria-label="Tap to earn money">
+            <span class="tap-coin-symbol">$</span>
+            <span class="tap-coin-sub">TAP TO EARN</span>
+          </button>
+        </div>
+
+        <div class="combo-bar-wrap">
+          <div class="combo-info">
+            <span id="comboLabel" style="color:var(--gold-bright);">COMBO x1.0</span>
+            <span id="critLabel" style="color:var(--blue-accent);">CRIT 5% (x3)</span>
+          </div>
+          <div class="progress-track">
+            <div id="comboFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Mission Card -->
+      <div class="card gold-border" id="homeMissionCard"></div>
+
+      <!-- Tap Upgrades -->
+      <div class="section-header">
+        <div class="section-title">⚡ Tap & Hustle Upgrades</div>
+        <span style="font-size:0.7rem;color:var(--text-muted);" id="totalTapsStat">0 taps</span>
+      </div>
+      <div id="tapUpgradesList" class="grid-2"></div>
+    </section>
+
+    <!-- 2. BUSINESSES TAB -->
+    <section id="tab-businesses" class="tab-panel">
+      <div class="sub-tabs" id="bizSubTabs">
+        <button class="sub-tab-btn active" onclick="setBizSubTab('ops', this)">🏢 Operations (16)</button>
+        <button class="sub-tab-btn" onclick="setBizSubTab('global', this)">🌍 Global Expansion</button>
+        <button class="sub-tab-btn" onclick="setBizSubTab('acquisitions', this)">🤝 M&A Acquisitions</button>
+      </div>
+      <div id="bizContainer"></div>
+    </section>
+
+    <!-- 3. REAL ESTATE TAB -->
+    <section id="tab-realestate" class="tab-panel">
+      <div class="card gold-border" id="realEstateSummary"></div>
+      <div class="section-header">
+        <div class="section-title">🏙️ Real Estate Empire</div>
+        <span style="font-size:0.72rem;color:var(--emerald-bright);">Rental + Appreciation</span>
+      </div>
+      <div id="realEstateList" class="grid-2"></div>
+    </section>
+
+    <!-- 4. INVESTMENTS TAB -->
+    <section id="tab-investments" class="tab-panel">
+      <div class="sub-tabs" id="invSubTabs">
+        <button class="sub-tab-btn active" onclick="setInvSubTab('market', this)">📈 Live Market</button>
+        <button class="sub-tab-btn" onclick="setInvSubTab('holdings', this)">💼 My Holdings</button>
+        <button class="sub-tab-btn" onclick="setInvSubTab('loans', this)">🏦 Credit & Leverage</button>
+      </div>
+      <div id="investContainer"></div>
+    </section>
+
+    <!-- 5. LUXURY TAB -->
+    <section id="tab-luxury" class="tab-panel">
+      <div class="card gold-border" id="luxurySummary"></div>
+      <div class="sub-tabs" id="luxSubTabs">
+        <button class="sub-tab-btn active" onclick="setLuxSubTab('cars', this)">🏎️ Cars</button>
+        <button class="sub-tab-btn" onclick="setLuxSubTab('aviation', this)">🛩️ Aviation</button>
+        <button class="sub-tab-btn" onclick="setLuxSubTab('marine', this)">🛥️ Marine</button>
+        <button class="sub-tab-btn" onclick="setLuxSubTab('lifestyle', this)">🏰 Lifestyle</button>
+        <button class="sub-tab-btn" onclick="setLuxSubTab('gallery', this)">✨ My Garage & Showcase</button>
+      </div>
+      <div id="luxuryContainer"></div>
+    </section>
+
+    <!-- 6. PORTFOLIO TAB -->
+    <section id="tab-portfolio" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="setPortSubTab('dashboard', this)">📊 Financial Dashboard</button>
+        <button class="sub-tab-btn" onclick="setPortSubTab('executives', this)">👔 C-Suite & Staff</button>
+      </div>
+      <div id="portfolioContainer"></div>
+    </section>
+
+    <!-- 7. PROFILE TAB -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="setProfSubTab('overview', this)">🏆 Milestones & Daily</button>
+        <button class="sub-tab-btn" onclick="setProfSubTab('achievements', this)">🎖️ Achievements</button>
+        <button class="sub-tab-btn" onclick="setProfSubTab('prestige', this)">♻️ Prestige (NG+)</button>
+        <button class="sub-tab-btn" onclick="setProfSubTab('settings', this)">⚙️ Settings & Save</button>
+      </div>
+      <div id="profileContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM 7-TAB NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-ico">💎</span><span class="nav-lbl">HOME</span>
+    </button>
+    <button class="nav-btn" data-tab="businesses" onclick="switchTab('businesses')">
+      <span class="nav-ico">🏢</span><span class="nav-lbl">BUSINESS</span>
+    </button>
+    <button class="nav-btn" data-tab="realestate" onclick="switchTab('realestate')">
+      <span class="nav-ico">🏙️</span><span class="nav-lbl">REALTY</span>
+    </button>
+    <button class="nav-btn" data-tab="investments" onclick="switchTab('investments')">
+      <span class="nav-ico">📈</span><span class="nav-lbl">INVEST</span>
+    </button>
+    <button class="nav-btn" data-tab="luxury" onclick="switchTab('luxury')">
+      <span class="nav-ico">🛥️</span><span class="nav-lbl">LUXURY</span>
+    </button>
+    <button class="nav-btn" data-tab="portfolio" onclick="switchTab('portfolio')">
+      <span class="nav-ico">📊</span><span class="nav-lbl">PORTFOLIO</span>
+    </button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+      <span class="nav-ico">👑</span><span class="nav-lbl">PROFILE</span>
+      <span id="profileDot" class="nav-dot" style="display:none;"></span>
+    </button>
+  </nav>
+</div>
+
+<!-- TOAST STACK -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modalTitle">Confirmation</h3>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   ULTIMATE BILLIONAIRE EMPIRE TYCOON - COMPLETE ENGINE
+   ============================================================================ */
+
+const SAVE_KEY = 'ubet_empire_save_v1';
+
+// ---------- STATIC GAME DATA DEFINITIONS ----------
+
+const BUSINESS_DEFS = [
+  { id: 'lemonade', name: 'Lemonade Stand', icon: '🍋', price: 25, rev: 1.5, opex: 0.3, desc: 'Fresh squeezed neighborhood startup.' },
+  { id: 'foodstall', name: 'Street Food Stall', icon: '🌮', price: 180, rev: 8.5, opex: 1.8, desc: 'High-margin sizzling street favorites.' },
+  { id: 'coffee', name: 'Artisan Coffee Shop', icon: '☕', price: 1200, rev: 48, opex: 11, desc: 'Specialty brews & morning commuters.' },
+  { id: 'restaurant', name: 'Fine Restaurant', icon: '🍽️', price: 8500, rev: 290, opex: 75, desc: 'Chef-driven dining experience.' },
+  { id: 'fastfood', name: 'Fast-Food Chain', icon: '🍔', price: 55000, rev: 1750, opex: 460, desc: 'Rapid drive-thru franchise network.' },
+  { id: 'grocery', name: 'Grocery Store', icon: '🛒', price: 320000, rev: 9400, opex: 2400, desc: 'Daily household essentials hub.' },
+  { id: 'supermarket', name: 'Mega Supermarket', icon: '🏪', price: 2100000, rev: 56000, opex: 14500, desc: 'Massive retail footprint & private labels.' },
+  { id: 'gasstation', name: 'Gas Station Network', icon: '⛽', price: 14000000, rev: 340000, opex: 90000, desc: 'Fuel, EV charging & convenience plazas.' },
+  { id: 'dealership', name: 'Car Dealership', icon: '🚘', price: 95000000, rev: 2100000, opex: 550000, desc: 'Luxury & commuter automotive sales.' },
+  { id: 'clothing', name: 'Global Clothing Brand', icon: '👔', price: 650000000, rev: 13500000, opex: 3400000, desc: 'Designer fashion & global apparel lines.' },
+  { id: 'factory', name: 'Automated Factory', icon: '🏭', price: 4500000000, rev: 88000000, opex: 22000000, desc: 'Robotics-powered industrial manufacturing.' },
+  { id: 'tech', name: 'Technology Company', icon: '💻', price: 32000000000, rev: 590000000, opex: 135000000, desc: 'AI cloud platforms & consumer hardware.' },
+  { id: 'hotel', name: 'Grand Hotel Chain', icon: '🏨', price: 220000000000, rev: 3900000000, opex: 920000000, desc: 'Five-star hospitality across capitals.' },
+  { id: 'resort', name: 'Destination Resort', icon: '🏝️', price: 1600000000000, rev: 27000000000, opex: 6400000000, desc: 'All-inclusive ultra-luxury paradises.' },
+  { id: 'airline', name: 'International Airline', icon: '✈️', price: 12000000000000, rev: 195000000000, opex: 48000000000, desc: 'Transcontinental passenger & jet fleet.' },
+  { id: 'shipping', name: 'Global Shipping Giant', icon: '🚢', price: 90000000000000, rev: 1450000000000, opex: 340000000000, desc: 'Intercontinental maritime trade routes.' }
+];
+
+const REAL_ESTATE_DEFS = [
+  { id: 'house', name: 'Residential House', icon: '🏡', price: 45000, rent: 95, desc: 'Cozy suburban family rental.' },
+  { id: 'luxhome', name: 'Luxury Home', icon: '🏘️', price: 350000, rent: 720, desc: 'Gated community executive residence.' },
+  { id: 'apartment', name: 'Apartment Complex', icon: '🏢', price: 1800000, rent: 3900, desc: 'Multi-unit steady urban cashflow.' },
+  { id: 'condo', name: 'Luxury Condominium', icon: '🌇', price: 9500000, rent: 21000, desc: 'High-rise residences with concierge.' },
+  { id: 'office', name: 'Office Building', icon: '🏛️', price: 65000000, rent: 145000, desc: 'Corporate Class-A commercial leases.' },
+  { id: 'skyscraper', name: 'Downtown Skyscraper', icon: '🏙️', price: 480000000, rent: 1120000, desc: 'Iconic skyline tower with top tenants.' },
+  { id: 'shopcenter', name: 'Shopping Center', icon: '🏬', price: 2800000000, rent: 6800000, desc: 'High-footfall suburban retail plaza.' },
+  { id: 'mall', name: 'Mega Shopping Mall', icon: '🛍️', price: 18000000000, rent: 45000000, desc: 'Flagship luxury retail & entertainment.' },
+  { id: 're_hotel', name: 'Metropolitan Hotel', icon: '🛎️', price: 120000000000, rent: 310000000, desc: 'Landmark hospitality property.' },
+  { id: 're_resort', name: 'Oceanfront Resort', icon: '🏖️', price: 850000000000, rent: 2250000000, desc: 'Prime beachfront trophy real estate.' },
+  { id: 'industrial', name: 'Industrial Logistics Park', icon: '🏗️', price: 5500000000000, rent: 15000000000, desc: 'Automated mega-warehouses & hubs.' },
+  { id: 'island', name: 'Private Sovereign Island', icon: '🏝️', price: 45000000000000, rent: 130000000000, desc: 'Exclusive island territory & helipads.' }
+];
+
+const MARKET_ASSET_DEFS = [
+  { id: 'APXT', name: 'ApexTech Corp', cat: 'Stock', icon: '📱', base: 145, vol: 0.045, div: 0.004, desc: 'Consumer AI & silicon leader.' },
+  { id: 'NVMT', name: 'NovaMotors EV', cat: 'Stock', icon: '⚡', base: 280, vol: 0.06, div: 0.002, desc: 'Autonomous electric vehicles.' },
+  { id: 'GLBK', name: 'GlobalReserve Bank', cat: 'Company Share', icon: '🏦', base: 92, vol: 0.03, div: 0.008, desc: 'Institutional finance & high dividend.' },
+  { id: 'LXRT', name: 'LuxeRetail Group', cat: 'Company Share', icon: '👜', base: 410, vol: 0.038, div: 0.006, desc: 'Global luxury conglomerates.' },
+  { id: 'BTCV', name: 'BitVault (BTCV)', cat: 'Crypto', icon: '₿', base: 64000, vol: 0.095, div: 0, desc: 'Decentralized digital gold.' },
+  { id: 'ETHC', name: 'EtherCore (ETHC)', cat: 'Crypto', icon: '💠', base: 3400, vol: 0.11, div: 0.001, desc: 'Smart contract Layer-1 staking.' },
+  { id: 'XAU', name: '24K Gold Bullion', cat: 'Gold', icon: '🪙', base: 2650, vol: 0.02, div: 0, desc: 'Safe-haven precious metal.' },
+  { id: 'USTB', name: 'AAA Sovereign Bonds', cat: 'Bond', icon: '📜', base: 1000, vol: 0.006, div: 0.012, desc: 'Ultra-stable high-coupon treasury.' },
+  { id: 'G500', name: 'Global Titans ETF', cat: 'Fund', icon: '🌐', base: 520, vol: 0.024, div: 0.005, desc: 'Diversified top 500 blue-chip fund.' }
+];
+
+const LUXURY_DEFS = {
+  cars: [
+    { id: 'car_sport', name: 'V8 Coupe Sports Car', icon: '🚗', price: 85000, mult: 0.04, desc: 'Twin-turbo track-ready coupe.' },
+    { id: 'car_suv', name: 'Armored Luxury SUV', icon: '🚙', price: 240000, mult: 0.06, desc: 'Bulletproof executive road fortress.' },
+    { id: 'car_limo', name: 'Chauffeured Maybach Limo', icon: '🚘', price: 650000, mult: 0.09, desc: 'First-class champagne lounge on wheels.' },
+    { id: 'car_super', name: 'Carbon V12 Supercar', icon: '🏎️', price: 2200000, mult: 0.14, desc: 'Scissor-door Italian masterpiece.' },
+    { id: 'car_classic', name: '1962 Concours Collector', icon: '🏁', price: 18000000, mult: 0.22, desc: 'Auction-grade museum rarity.' },
+    { id: 'car_hyper', name: 'Quad-Turbo Hypercar', icon: '🚀', price: 75000000, mult: 0.35, desc: '300+ MPH limited 1-of-10 engineering.' }
+  ],
+  aviation: [
+    { id: 'air_heli', name: 'Executive Twin Helicopter', icon: '🚁', price: 12000000, mult: 0.18, desc: 'Bypass city traffic to rooftop helipads.' },
+    { id: 'air_biz', name: 'Mid-Size Business Aircraft', icon: '🛩️', price: 48000000, mult: 0.28, desc: 'Non-stop continental dealmaker.' },
+    { id: 'air_jet', name: 'Ultra-Long-Range Private Jet', icon: '✈️', price: 185000000, mult: 0.48, desc: 'Flying palace with private suite & Wi-Fi.' }
+  ],
+  marine: [
+    { id: 'mar_yacht', name: '120ft Luxury Motor Yacht', icon: '🛥️', price: 28000000, mult: 0.24, desc: 'Mediterranean coastal cruising.' },
+    { id: 'mar_mega', name: '400ft Mega Yacht', icon: '🛳️', price: 450000000, mult: 0.65, desc: 'Helipad, submarine bay & infinity pool.' },
+    { id: 'mar_cargo', name: 'Flagship Fleet Carrier', icon: '🚢', price: 2400000000, mult: 0.90, desc: 'Commanding personal maritime vessel.' },
+    { id: 'mar_cruise', name: 'Private Ultra-Cruise Liner', icon: '⚓', price: 18000000000, mult: 1.40, desc: 'Floating luxury city for elite summits.' },
+    { id: 'mar_island_res', name: 'Archipelago Island Resort', icon: '🏝️', price: 250000000000, mult: 2.50, desc: 'Private multi-island marine sanctuary.' }
+  ],
+  lifestyle: [
+    { id: 'life_penthouse', name: 'Billionaire Row Penthouse', icon: '🌆', price: 15000000, mult: 0.20, desc: '360-degree skyline glass residence.' },
+    { id: 'life_mansion', name: 'Beverly Hills Mega-Mansion', icon: '🏰', price: 85000000, mult: 0.38, desc: '12-acre estate with private cinema.' },
+    { id: 'life_garage', name: 'Subterranean Auto Vault', icon: '🏛️', price: 40000000, mult: 0.25, desc: 'Climate-controlled 50-car turntable gallery.' },
+    { id: 'life_dock', name: 'Private Mega-Yacht Marina', icon: '⚓', price: 320000000, mult: 0.55, desc: 'Deep-water private dock & customs.' },
+    { id: 'life_airport', name: 'Private International Terminal', icon: '🛫', price: 1500000000, mult: 0.95, desc: 'Zero-wait hangar & personal runway.' },
+    { id: 'life_club', name: 'Sovereign Founders Club', icon: '🥂', price: 10000000000, mult: 1.50, desc: 'Invite-only global titans council.' },
+    { id: 'life_resort', name: 'Alpine Private Chateau Resort', icon: '🏔️', price: 65000000000, mult: 2.10, desc: 'Private ski mountain & thermal spa.' },
+    { id: 'life_island', name: 'Private Sovereign Nation-Isle', icon: '👑', price: 800000000000, mult: 3.80, desc: 'Tax-free paradise with private defense.' }
+  ]
+};
+
+const TERRITORIES = [
+  { id: 'town', name: 'Small Town', icon: '🏘️', cost: 0, mult: 1.0, desc: 'Humble beginnings on Main Street.' },
+  { id: 'city', name: 'Major Metropolis', icon: '🌆', cost: 500000, mult: 1.5, desc: 'High-density urban consumer hubs.' },
+  { id: 'national', name: 'National Markets', icon: '🇺🇸', cost: 50000000, mult: 2.4, desc: 'Coast-to-coast logistics & branding.' },
+  { id: 'international', name: 'International Markets', icon: '🌍', cost: 25000000000, mult: 4.0, desc: 'EMEA, APAC & Americas branches.' },
+  { id: 'global', name: 'Global Dominance', icon: '🛰️', cost: 50000000000000, mult: 8.0, desc: 'Monopolize world trade & orbital commerce.' }
+];
+
+const ACQUISITIONS = [
+  { id: 'acq_local', name: 'Acquire Rival Beverage Co.', icon: '🥤', cost: 25000, mult: 0.15, desc: '+15% All Business Revenue' },
+  { id: 'acq_chain', name: 'Buyout Regional Retail Group', icon: '🏬', cost: 3500000, mult: 0.25, desc: '+25% All Business Revenue' },
+  { id: 'acq_fintech', name: 'Acquire Apex Payments Ltd.', icon: '💳', cost: 450000000, mult: 0.45, desc: '+45% All Business Revenue' },
+  { id: 'acq_semi', name: 'Hostile Takeover: Quantum Chips', icon: '🧠', cost: 85000000000, mult: 0.85, desc: '+85% All Business Revenue' },
+  { id: 'acq_conglom', name: 'Merge Global Mega-Conglomerate', icon: '🌐', cost: 25000000000000, mult: 2.00, desc: '+200% All Business Revenue' }
+];
+
+const EXECUTIVES = [
+  { id: 'exec_ops', role: 'VP of Operations', icon: '📋', cost: 15000, salary: 12, bonus: '+25% Business Profit & -10% OpEx', eff: 0.25, opexRed: 0.10 },
+  { id: 'exec_cfo', role: 'Chief Financial Officer (CFO)', icon: '💼', cost: 750000, salary: 350, bonus: '+35% Real Estate & Dividend Yield', eff: 0.35, opexRed: 0.08 },
+  { id: 'exec_cto', role: 'Chief Technology Officer (CTO)', icon: '🤖', cost: 25000000, salary: 9500, bonus: '+60% Global Automation & Tap Power', eff: 0.60, opexRed: 0.10 },
+  { id: 'exec_ceo', role: 'World-Class Global CEO', icon: '👔', cost: 1500000000, salary: 420000, bonus: '+120% Empire Income & Offline Cap', eff: 1.20, opexRed: 0.12 }
+];
+
+const ACHIEVEMENTS = [
+  { id: 'ach_1k', name: 'First $1,000', desc: 'Reach $1,000 Net Worth', reward: 500, check: s => calcNetWorth(s) >= 1000 },
+  { id: 'ach_biz1', name: 'First Business', desc: 'Purchase your first business', reward: 250, check: s => Object.values(s.businesses).some(b => b.count > 0) },
+  { id: 'ach_1m', name: 'Self-Made Millionaire', desc: 'Reach $1,000,000 Net Worth', reward: 100000, check: s => calcNetWorth(s) >= 1e6 },
+  { id: 'ach_mall', name: 'Mall Mogul', desc: 'Own a Mega Shopping Mall', reward: 1e9, check: s => (s.realEstate.mall?.count || 0) >= 1 },
+  { id: 'ach_sky', name: 'Skyline Architect', desc: 'Own a Downtown Skyscraper', reward: 5e7, check: s => (s.realEstate.skyscraper?.count || 0) >= 1 },
+  { id: 'ach_jet', name: 'Mile High Club', desc: 'Own an Ultra-Long-Range Private Jet', reward: 2.5e7, check: s => (s.luxury.air_jet?.level || 0) >= 1 },
+  { id: 'ach_1b', name: 'Three Comma Club', desc: 'Reach $1 Billion Net Worth', reward: 1e8, check: s => calcNetWorth(s) >= 1e9 },
+  { id: 'ach_1t', name: 'Trillionaire Titan', desc: 'Reach $1 Trillion Net Worth', reward: 1e11, check: s => calcNetWorth(s) >= 1e12 },
+  { id: 'ach_dom', name: 'Global Business Domination', desc: 'Unlock Global Dominance territory', reward: 5e12, check: s => s.territoryIdx >= 4 },
+  { id: 'ach_tap', name: 'Golden Finger', desc: 'Perform 500 taps', reward: 2000, check: s => s.stats.totalTaps >= 500 }
+];
+
+const MISSIONS = [
+  { id: 'm1', title: 'Humble Hustle', desc: 'Tap 25 times & reach $50 cash', reward: 75, check: s => s.stats.totalTaps >= 25 && s.cash >= 50 },
+  { id: 'm2', title: 'First Venture', desc: 'Own 3 Lemonade Stands', reward: 300, check: s => (s.businesses.lemonade?.count || 0) >= 3 },
+  { id: 'm3', title: 'Street Entrepreneur', desc: 'Buy a Street Food Stall & Coffee Shop', reward: 2500, check: s => (s.businesses.foodstall?.count||0)>=1 && (s.businesses.coffee?.count||0)>=1 },
+  { id: 'm4', title: 'Market Trader', desc: 'Own any Stock, Crypto, or Bond investment', reward: 10000, check: s => Object.values(s.portfolio).some(p => p.qty > 0) },
+  { id: 'm5', title: 'Landlord Status', desc: 'Purchase your first Residential House', reward: 40000, check: s => (s.realEstate.house?.count||0) >= 1 },
+  { id: 'm6', title: 'Millionaire Mindset', desc: 'Reach $1,000,000 Net Worth', reward: 250000, check: s => calcNetWorth(s) >= 1e6 },
+  { id: 'm7', title: 'Garage Upgrade', desc: 'Buy any Luxury Car', reward: 500000, check: s => LUXURY_DEFS.cars.some(c => (s.luxury[c.id]?.level||0) >= 1) },
+  { id: 'm8', title: 'Executive Suite', desc: 'Hire your first C-Suite Executive', reward: 1500000, check: s => Object.values(s.executives).some(v => v) },
+  { id: 'm9', title: 'Billionaire Horizon', desc: 'Reach $1,000,000,000 Net Worth', reward: 2e8, check: s => calcNetWorth(s) >= 1e9 },
+  { id: 'm10', title: 'World Sovereign', desc: 'Reach $1 Trillion Net Worth', reward: 1e11, check: s => calcNetWorth(s) >= 1e12 }
+];
+
+const NEWS_HEADLINES = [
+  "Tech stocks rally as AI infrastructure spending hits record highs!",
+  "Central bank signals steady rates; real estate valuations climb.",
+  "Crypto volatility surges as institutional whales accumulate BitVault.",
+  "Luxury spending booms globally; supercar waitlists stretch 3 years.",
+  "Global shipping bottlenecks ease, boosting multinational profit margins.",
+  "Gold bullion shines amid currency hedging by sovereign funds."
+];
+
+// ---------- STATE INITIALIZATION ----------
+
+function createDefaultState() {
+  const businesses = {};
+  BUSINESS_DEFS.forEach(b => {
+    businesses[b.id] = { count: 0, level: 1, employees: 0, manager: false, expansion: 0 };
+  });
+  const realEstate = {};
+  REAL_ESTATE_DEFS.forEach(r => {
+    realEstate[r.id] = { count: 0, renoLevel: 0, expansion: 0, managed: false, appreciation: 1.0 };
+  });
+  const market = {};
+  MARKET_ASSET_DEFS.forEach(a => {
+    const hist = [];
+    let p = a.base;
+    for (let i = 0; i < 36; i++) {
+      p = Math.max(a.base * 0.35, p * (1 + (Math.random() - 0.49) * a.vol));
+      hist.push(p);
+    }
+    market[a.id] = { price: p, history: hist, prevPrice: hist[hist.length - 2] };
+  });
+
+  return {
+    cash: 0,
+    totalEarned: 0,
+    tapUpgrades: { power: 0, critChance: 0, critMult: 0, autoTap: 0 },
+    businesses,
+    realEstate,
+    market,
+    marketRegime: 'BULL', // BULL, BEAR, BOOM
+    selectedAsset: 'APXT',
+    portfolio: {}, // id -> { qty, avgCost }
+    realizedTradingPnL: 0,
+    loanDebt: 0,
+    luxury: {}, // id -> { level: 1..5 }
+    territoryIdx: 0,
+    acquisitions: {},
+    executives: {},
+    achievements: {},
+    claimedMissions: {},
+    dailyStreak: 0,
+    lastDailyClaim: 0,
+    prestigeCount: 0,
+    prestigeMultiplier: 1.0,
+    stats: { totalTaps: 0, crits: 0, dividendsEarned: 0 },
+    settings: { sound: true, haptics: true, confirmExpensive: true },
+    lastSaveTime: Date.now()
+  };
+}
+
+let state = loadGame();
+
+// Transient UI state
+let currentTab = 'home';
+let bizSubTab = 'ops';
+let invSubTab = 'market';
+let luxSubTab = 'cars';
+let portSubTab = 'dashboard';
+let profSubTab = 'overview';
+
+let comboCount = 0;
+let comboTimer = 0; // 0..100
+let audioCtx = null;
+
+// ---------- AUDIO & HAPTICS ----------
+
+function playTone(freq, dur = 0.06, type = 'sine', vol = 0.08) {
+  if (!state.settings.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function playCashSound(isCrit = false) {
+  if (isCrit) {
+    playTone(880, 0.08, 'triangle', 0.11);
+    setTimeout(() => playTone(1320, 0.12, 'triangle', 0.11), 45);
+  } else {
+    playTone(540 + Math.random() * 140, 0.045, 'sine', 0.06);
+  }
+}
+
+function playBuySound() {
+  playTone(620, 0.06, 'triangle', 0.09);
+  setTimeout(() => playTone(930, 0.09, 'triangle', 0.09), 50);
+}
+
+function triggerHaptic(ms = 12) {
+  if (state.settings.haptics && navigator.vibrate) {
+    try { navigator.vibrate(ms); } catch (e) {}
+  }
+}
+
+// ---------- FORMATTING & MATH ----------
+
+function fmtMoney(n, decimals = 2) {
+  if (!isFinite(n)) return '$0.00';
+  const neg = n < 0;
+  const abs = Math.abs(n);
+  const sign = neg ? '-$' : '$';
+  if (abs < 1000) return sign + abs.toFixed(decimals);
+  const suffixes = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc'];
+  const tier = Math.min(suffixes.length - 1, Math.floor(Math.log10(abs) / 3));
+  const scaled = abs / Math.pow(1000, tier);
+  return sign + scaled.toFixed(scaled >= 100 ? 1 : 2) + suffixes[tier];
+}
+
+function getAllLuxuryMultiplier() {
+  let bonus = 0;
+  const all = [...LUXURY_DEFS.cars, ...LUXURY_DEFS.aviation, ...LUXURY_DEFS.marine, ...LUXURY_DEFS.lifestyle];
+  all.forEach(item => {
+    const owned = state.luxury[item.id];
+    if (owned && owned.level > 0) {
+      bonus += item.mult * (1 + (owned.level - 1) * 0.35);
+    }
+  });
+  return 1 + bonus;
+}
+
+function getExecutiveBonuses() {
+  let bizMult = 1, reMult = 1, opexRed = 0, tapMult = 1, salary = 0, globalMult = 1;
+  EXECUTIVES.forEach(ex => {
+    if (state.executives[ex.id]) {
+      salary += ex.salary;
+      opexRed += ex.opexRed;
+      if (ex.id === 'exec_ops') bizMult += ex.eff;
+      if (ex.id === 'exec_cfo') reMult += ex.eff;
+      if (ex.id === 'exec_cto') tapMult += ex.eff;
+      if (ex.id === 'exec_ceo') globalMult += ex.eff;
+    }
+  });
+  return { bizMult, reMult, opexRed: Math.min(0.65, opexRed), tapMult, salary, globalMult };
+}
+
+function getTerritoryMult() {
+  return TERRITORIES[state.territoryIdx]?.mult || 1.0;
+}
+
+function getAcquisitionMult() {
+  let m = 1;
+  ACQUISITIONS.forEach(a => { if (state.acquisitions[a.id]) m += a.mult; });
+  return m;
+}
+
+function getGlobalMultiplier() {
+  const ex = getExecutiveBonuses();
+  return state.prestigeMultiplier * getTerritoryMult() * getAllLuxuryMultiplier() * ex.globalMult;
+}
+
+function calcBusinessStats(def) {
+  const b = state.businesses[def.id];
+  if (!b || b.count === 0) return { gross: 0, opex: 0, net: 0, unitPrice: def.price, upgradeCost: def.price * 1.4 };
+  const ex = getExecutiveBonuses();
+  const acq = getAcquisitionMult();
+  const globalM = getGlobalMultiplier();
+
+  const levelMult = Math.pow(1.38, b.level - 1);
+  const empMult = 1 + b.employees * 0.18;
+  const mgrMult = b.manager ? 1.5 : 1.0;
+  const expMult = 1 + b.expansion * 0.85;
+
+  const gross = def.rev * b.count * levelMult * empMult * mgrMult * expMult * acq * ex.bizMult * globalM;
+  const empSalary = b.employees * (def.opex * 0.25);
+  const rawOpex = (def.opex * b.count * Math.pow(1.12, b.level - 1) + empSalary) * (1 - ex.opexRed) * (b.manager ? 0.85 : 1);
+  // Keep opex healthy (< 45% of gross)
+  const opex = Math.min(rawOpex, gross * 0.42);
+  const net = gross - opex;
+
+  const unitPrice = def.price * Math.pow(1.15, b.count);
+  const upgradeCost = def.price * 0.85 * Math.pow(1.55, b.level);
+  return { gross, opex, net, unitPrice, upgradeCost };
+}
+
+function calcRealEstateStats(def) {
+  const r = state.realEstate[def.id];
+  const ex = getExecutiveBonuses();
+  const globalM = getGlobalMultiplier();
+  const unitPrice = def.price * Math.pow(1.14, r ? r.count : 0);
+  if (!r || r.count === 0) return { rent: 0, value: 0, unitPrice };
+
+  const renoMult = 1 + r.renoLevel * 0.45;
+  const expMult = 1 + r.expansion * 0.75;
+  const mgmtMult = r.managed ? 1.35 : 1.0;
+  const rent = def.rent * r.count * renoMult * expMult * mgmtMult * ex.reMult * globalM;
+  const value = def.price * r.count * r.appreciation * (1 + r.renoLevel * 0.25 + r.expansion * 0.5);
+  return { rent, value, unitPrice };
+}
+
+function calcEconomyTotals() {
+  let bizGross = 0, bizOpex = 0, bizValue = 0;
+  BUSINESS_DEFS.forEach(def => {
+    const b = state.businesses[def.id];
+    const st = calcBusinessStats(def);
+    bizGross += st.gross;
+    bizOpex += st.opex;
+    if (b.count > 0) {
+      bizValue += def.price * b.count * (1 + (b.level - 1) * 0.4 + b.expansion * 0.7);
+    }
+  });
+
+  let reRent = 0, reValue = 0;
+  REAL_ESTATE_DEFS.forEach(def => {
+    const st = calcRealEstateStats(def);
+    reRent += st.rent;
+    reValue += st.value;
+  });
+
+  let portfolioValue = 0;
+  Object.entries(state.portfolio).forEach(([id, pos]) => {
+    if (pos.qty > 0 && state.market[id]) {
+      portfolioValue += pos.qty * state.market[id].price;
+    }
+  });
+
+  let luxuryValue = 0;
+  const allLux = [...LUXURY_DEFS.cars, ...LUXURY_DEFS.aviation, ...LUXURY_DEFS.marine, ...LUXURY_DEFS.lifestyle];
+  allLux.forEach(item => {
+    const owned = state.luxury[item.id];
+    if (owned && owned.level > 0) {
+      luxuryValue += item.price * owned.level * 0.85;
+    }
+  });
+
+  const ex = getExecutiveBonuses();
+  const loanInterest = state.loanDebt * 0.0025; // 0.25% per sec interest on active debt
+  const autoTapIncome = getAutoTapPerSec();
+  const totalGross = bizGross + reRent + autoTapIncome;
+  const totalExpenses = bizOpex + ex.salary + loanInterest;
+  const netProfitPerSec = totalGross - totalExpenses;
+
+  const totalAssets = state.cash + bizValue + reValue + portfolioValue + luxuryValue;
+  const netWorth = totalAssets - state.loanDebt;
+
+  return {
+    bizGross, bizOpex, bizValue,
+    reRent, reValue,
+    portfolioValue, luxuryValue,
+    execSalary: ex.salary, loanInterest,
+    autoTapIncome, totalGross, totalExpenses, netProfitPerSec,
+    totalAssets, netWorth
+  };
+}
+
+function calcNetWorth() {
+  return calcEconomyTotals().netWorth;
+}
+
+function getTapPower() {
+  const ex = getExecutiveBonuses();
+  const base = (1 + state.tapUpgrades.power * 2) * Math.pow(1.45, Math.floor(state.tapUpgrades.power / 3));
+  return base * getGlobalMultiplier() * ex.tapMult;
+}
+
+function getCritChance() {
+  return Math.min(0.65, 0.05 + state.tapUpgrades.critChance * 0.03);
+}
+
+function getCritMult() {
+  return 3 + state.tapUpgrades.critMult * 1.5;
+}
+
+function getAutoTapPerSec() {
+  if (state.tapUpgrades.autoTap === 0) return 0;
+  return state.tapUpgrades.autoTap * getTapPower() * 0.8;
+}
+
+function getLifestyleRank() {
+  const nw = calcNetWorth();
+  if (nw >= 1e12) return '🌌 Cosmic Trillionaire';
+  if (nw >= 1e10) return '👑 Sovereign Mega-Billionaire';
+  if (nw >= 1e9) return '💎 Global Billionaire';
+  if (nw >= 1e8) return '🛥️ Centi-Millionaire Mogul';
+  if (nw >= 1e6) return '🥂 Self-Made Millionaire';
+  if (nw >= 50000) return '💼 Rising Executive';
+  if (nw >= 2500) return '🏪 Small Business Owner';
+  return '🏚️ Street Hustler';
+}
+
+// ---------- SAVE / LOAD / OFFLINE ----------
+
+function saveGame() {
+  state.lastSaveTime = Date.now();
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const def = createDefaultState();
+    // Merge safely so new keys always exist
+    return {
+      ...def,
+      ...parsed,
+      tapUpgrades: { ...def.tapUpgrades, ...(parsed.tapUpgrades || {}) },
+      businesses: { ...def.businesses, ...(parsed.businesses || {}) },
+      realEstate: { ...def.realEstate, ...(parsed.realEstate || {}) },
+      market: { ...def.market, ...(parsed.market || {}) },
+      stats: { ...def.stats, ...(parsed.stats || {}) },
+      settings: { ...def.settings, ...(parsed.settings || {}) }
+    };
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+
+function checkOfflineEarnings() {
+  const now = Date.now();
+  const elapsedSec = Math.floor((now - (state.lastSaveTime || now)) / 1000);
+  if (elapsedSec < 15) return;
+  const maxOfflineSec = state.executives.exec_ceo ? 86400 : 28800; // 24h with CEO, 8h default
+  const effectiveSec = Math.min(elapsedSec, maxOfflineSec);
+  const eco = calcEconomyTotals();
+  if (eco.netProfitPerSec <= 0) return;
+
+  const earned = eco.netProfitPerSec * effectiveSec * 0.75; // 75% offline efficiency
+  if (earned < 1) return;
+
+  const mins = Math.floor(elapsedSec / 60);
+  const hrs = Math.floor(mins / 60);
+  const timeStr = hrs > 0 ? `${hrs}h ${mins % 60}m` : `${mins}m ${elapsedSec % 60}s`;
+
+  showModal(
+    '☀️ Welcome Back, Mogul!',
+    `While you were away for <strong>${timeStr}</strong>, your global empire kept generating revenue!<br><br>
+     <div style="text-align:center;padding:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);border-radius:12px;">
+       <div style="font-size:0.75rem;color:var(--text-muted);">OFFLINE NET EARNINGS</div>
+       <div style="font-size:1.5rem;font-weight:800;color:var(--emerald-bright);font-family:var(--font-mono);">+${fmtMoney(earned)}</div>
+     </div>`,
+    [
+      { label: 'Claim Earnings', cls: 'btn-emerald', onClick: () => {
+        state.cash += earned;
+        state.totalEarned += earned;
+        playBuySound();
+        closeModal();
+        updateAllUI();
+        showToast(`Collected ${fmtMoney(earned)} offline profits!`);
+      }}
+    ]
+  );
+}
+
+// ---------- UI HELPERS: TOAST & MODAL ----------
+
+function showToast(msg) {
+  const stack = document.getElementById('toastStack');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = msg;
+  stack.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2600);
+}
+
+function showModal(title, htmlBody, buttons = []) {
+  document.getElementById('modalTitle').innerHTML = title;
+  document.getElementById('modalBody').innerHTML = htmlBody;
+  const act = document.getElementById('modalActions');
+  act.innerHTML = '';
+  buttons.forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = `btn ${b.cls || 'btn-ghost'}`;
+    btn.textContent = b.label;
+    btn.onclick = b.onClick;
+    act.appendChild(btn);
+  });
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+function confirmExpensiveAction(title, cost, desc, actionFn) {
+  if (!state.settings.confirmExpensive || (cost < 100000 && cost <= state.cash * 0.35)) {
+    actionFn();
+    return;
+  }
+  showModal(
+    title,
+    `${desc}<br><br>Total Cost: <strong style="color:var(--gold-bright);font-family:var(--font-mono);">${fmtMoney(cost)}</strong>`,
+    [
+      { label: 'Cancel', cls: 'btn-ghost', onClick: closeModal },
+      { label: 'Confirm Purchase', cls: 'btn-gold', onClick: () => { closeModal(); actionFn(); } }
+    ]
+  );
+}
+
+// ---------- PURCHASE HELPER ----------
+
+function spendCash(amount) {
+  if (amount <= 0 || !isFinite(amount)) return false;
+  if (state.cash + 1e-9 < amount) {
+    showToast(`❌ Insufficient funds! Need ${fmtMoney(amount)}`);
+    return false;
+  }
+  state.cash = Math.max(0, state.cash - amount);
+  return true;
+}
+
+// ---------- TAB NAVIGATION ----------
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  document.getElementById('mainViewport').scrollTop = 0;
+  renderActiveTab();
+}
+
+function setBizSubTab(sub, btn) {
+  bizSubTab = sub;
+  btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBusinessesTab();
+}
+function setInvSubTab(sub, btn) {
+  invSubTab = sub;
+  btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderInvestmentsTab();
+}
+function setLuxSubTab(sub, btn) {
+  luxSubTab = sub;
+  btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLuxuryTab();
+}
+function setPortSubTab(sub, btn) {
+  portSubTab = sub;
+  btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPortfolioTab();
+}
+function setProfSubTab(sub, btn) {
+  profSubTab = sub;
+  btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProfileTab();
+}
+
+// ---------- TAP ENGINE ----------
+
+const tapCoinBtn = document.getElementById('tapCoinBtn');
+tapCoinBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  tapCoinBtn.classList.add('pressed');
+  setTimeout(() => tapCoinBtn.classList.remove('pressed'), 80);
+
+  comboCount = Math.min(40, comboCount + 1);
+  comboTimer = 100;
+  const comboMult = 1 + Math.floor(comboCount / 8) * 0.5; // up to x3.5
+
+  const isCrit = Math.random() < getCritChance();
+  const critM = isCrit ? getCritMult() : 1;
+  const reward = getTapPower() * comboMult * critM;
+
+  state.cash += reward;
+  state.totalEarned += reward;
+  state.stats.totalTaps++;
+  if (isCrit) state.stats.crits++;
+
+  playCashSound(isCrit);
+  triggerHaptic(isCrit ? 24 : 10);
+
+  // Floating text
+  const fl = document.createElement('div');
+  fl.className = 'floating-reward' + (isCrit ? ' crit' : '');
+  const x = e.clientX || (window.innerWidth / 2);
+  const y = e.clientY || 280;
+  fl.style.left = (x + (Math.random() * 34 - 17)) + 'px';
+  fl.style.top = (y - 12) + 'px';
+  fl.textContent = (isCrit ? '⚡ CRIT +' : '+') + fmtMoney(reward);
+  document.body.appendChild(fl);
+  setTimeout(() => fl.remove(), 860);
+
+  updateHUD();
+  if (currentTab === 'home') updateHomeDynamics();
+});
+
+// ---------- RENDER: HOME ----------
+
+const TAP_UPGRADE_DEFS = [
+  { key: 'power', name: 'Tap Power', icon: '💪', base: 15, scale: 1.55, desc: 'Increases base virtual cash earned per tap.' },
+  { key: 'critChance', name: 'Critical Chance', icon: '🎯', base: 100, scale: 1.85, desc: '+3% chance per level for Critical Tap.' },
+  { key: 'critMult', name: 'Critical Multiplier', icon: '⚡', base: 250, scale: 1.9, desc: '+1.5x bonus damage on Critical Taps.' },
+  { key: 'autoTap', name: 'Auto-Tap AI Drone', icon: '🤖', base: 500, scale: 1.75, desc: 'Automatically taps for passive income.' }
+];
+
+function getTapUpgradeCost(def) {
+  const lvl = state.tapUpgrades[def.key] || 0;
+  return def.base * Math.pow(def.scale, lvl);
+}
+
+function buyTapUpgrade(key) {
+  const def = TAP_UPGRADE_DEFS.find(u => u.key === key);
+  const cost = getTapUpgradeCost(def);
+  if (key === 'critChance' && getCritChance() >= 0.65) {
+    showToast('Max Critical Chance (65%) reached!');
+    return;
+  }
+  if (!spendCash(cost)) return;
+  state.tapUpgrades[key]++;
+  playBuySound();
+  triggerHaptic(15);
+  renderHomeTab();
+  updateHUD();
+}
+
+function updateHomeDynamics() {
+  const comboMult = 1 + Math.floor(comboCount / 8) * 0.5;
+  document.getElementById('homeLifestyleBadge').textContent = `${getLifestyleRank()} • ${TERRITORIES[state.territoryIdx].name}`;
+  document.getElementById('homeTapPower').textContent = fmtMoney(getTapPower() * comboMult);
+  document.getElementById('homeAutoTap').textContent = fmtMoney(getAutoTapPerSec()) + '/s';
+  document.getElementById('comboLabel').textContent = `COMBO x${comboMult.toFixed(1)}`;
+  document.getElementById('critLabel').textContent = `CRIT ${Math.round(getCritChance()*100)}% (x${getCritMult().toFixed(1)})`;
+  document.getElementById('comboFill').style.width = comboTimer + '%';
+  document.getElementById('totalTapsStat').textContent = `${state.stats.totalTaps.toLocaleString()} taps (${state.stats.crits} crits)`;
+}
+
+function renderHomeTab() {
+  updateHomeDynamics();
+  // Active Mission
+  const activeM = MISSIONS.find(m => !state.claimedMissions[m.id]);
+  const mCard = document.getElementById('homeMissionCard');
+  if (activeM) {
+    const ready = activeM.check(state);
+    mCard.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <div style="font-size:0.65rem;font-weight:800;color:var(--gold);letter-spacing:0.06em;">🎯 CURRENT MISSION</div>
+          <div style="font-weight:800;font-size:0.9rem;margin-top:2px;">${activeM.title}</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);">${activeM.desc}</div>
+        </div>
+        <button class="btn ${ready ? 'btn-emerald' : 'btn-ghost'} btn-sm" ${ready ? '' : 'disabled'} onclick="claimMission('${activeM.id}')">
+          ${ready ? 'Claim ' + fmtMoney(activeM.reward) : 'Reward ' + fmtMoney(activeM.reward)}
+        </button>
+      </div>`;
+  } else {
+    mCard.innerHTML = `<div style="text-align:center;font-size:0.8rem;color:var(--gold-bright);font-weight:700;">🏆 All Core Missions Completed! Keep expanding your global empire!</div>`;
+  }
+
+  // Tap Upgrades
+  const list = document.getElementById('tapUpgradesList');
+  list.innerHTML = TAP_UPGRADE_DEFS.map(def => {
+    const lvl = state.tapUpgrades[def.key] || 0;
+    const cost = getTapUpgradeCost(def);
+    const maxed = def.key === 'critChance' && getCritChance() >= 0.65;
+    const canBuy = !maxed && state.cash >= cost;
+    return `
+      <div class="card">
+        <div class="entity-head">
+          <div class="entity-icon">${def.icon}</div>
+          <div class="entity-info">
+            <div class="entity-title-row">
+              <span class="entity-name">${def.name}</span>
+              <span class="entity-count">Lv.${lvl}</span>
+            </div>
+            <div class="entity-meta">${def.desc}</div>
+          </div>
+        </div>
+        <div class="entity-actions" style="margin-top:10px;">
+          <button class="btn ${canBuy ? 'btn-gold' : 'btn-ghost'} btn-sm btn-block" ${maxed ? 'disabled' : ''} onclick="buyTapUpgrade('${def.key}')">
+            ${maxed ? 'MAXED' : `Upgrade • ${fmtMoney(cost)}`}
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function claimMission(id) {
+  const m = MISSIONS.find(x => x.id === id);
+  if (!m || state.claimedMissions[id] || !m.check(state)) return;
+  state.claimedMissions[id] = true;
+  state.cash += m.reward;
+  state.totalEarned += m.reward;
+  playBuySound();
+  showToast(`🎉 Mission Complete! +${fmtMoney(m.reward)}`);
+  updateAllUI();
+}
+
+// ---------- RENDER: BUSINESSES ----------
+
+function buyBusiness(id) {
+  const def = BUSINESS_DEFS.find(b => b.id === id);
+  const st = calcBusinessStats(def);
+  confirmExpensiveAction(`Acquire ${def.name}`, st.unitPrice, def.desc, () => {
+    if (!spendCash(st.unitPrice)) return;
+    state.businesses[id].count++;
+    playBuySound();
+    triggerHaptic(16);
+    updateAllUI();
+  });
+}
+
+function upgradeBusiness(id) {
+  const def = BUSINESS_DEFS.find(b => b.id === id);
+  const b = state.businesses[id];
+  if (b.count === 0) return;
+  const st = calcBusinessStats(def);
+  confirmExpensiveAction(`Upgrade ${def.name}`, st.upgradeCost, `Boosts output by +38% (Level ${b.level + 1}).`, () => {
+    if (!spendCash(st.upgradeCost)) return;
+    b.level++;
+    playBuySound();
+    updateAllUI();
+  });
+}
+
+function hireBizEmployee(id) {
+  const def = BUSINESS_DEFS.find(b => b.id === id);
+  const b = state.businesses[id];
+  const cost = def.price * 0.45 * Math.pow(1.25, b.employees);
+  confirmExpensiveAction(`Hire Staff for ${def.name}`, cost, `Adds +18% productivity per employee.`, () => {
+    if (!spendCash(cost)) return;
+    b.employees++;
+    playBuySound();
+    updateAllUI();
+  });
+}
+
+function hireBizManager(id) {
+  const def = BUSINESS_DEFS.find(b => b.id === id);
+  const b = state.businesses[id];
+  if (b.manager) return;
+  const cost = def.price * 3.5;
+  confirmExpensiveAction(`Hire General Manager`, cost, `Auto-optimizes ${def.name}: +50% Revenue & -15% Expenses!`, () => {
+    if (!spendCash(cost)) return;
+    b.manager = true;
+    playBuySound();
+    showToast(`👔 Hired General Manager for ${def.name}!`);
+    updateAllUI();
+  });
+}
+
+function expandBusiness(id) {
+  const def = BUSINESS_DEFS.find(b => b.id === id);
+  const b = state.businesses[id];
+  const cost = def.price * 8 * Math.pow(2.2, b.expansion);
+  confirmExpensiveAction(`Expand ${def.name} Branches`, cost, `Opens new regional flagship branches (+85% output).`, () => {
+    if (!spendCash(cost)) return;
+    b.expansion++;
+    playBuySound();
+    updateAllUI();
+  });
+}
+
+function unlockTerritory(idx) {
+  const t = TERRITORIES[idx];
+  if (idx !== state.territoryIdx + 1) return;
+  confirmExpensiveAction(`Expand to ${t.name}`, t.cost, `Global multiplier becomes <strong>x${t.mult.toFixed(1)}</strong> across all businesses & real estate!`, () => {
+    if (!spendCash(t.cost)) return;
+    state.territoryIdx = idx;
+    playBuySound();
+    showToast(`🌍 Expanded into ${t.name}!`);
+    updateAllUI();
+  });
+}
+
+function buyAcquisition(id) {
+  const acq = ACQUISITIONS.find(a => a.id === id);
+  if (!acq || state.acquisitions[id]) return;
+  confirmExpensiveAction(acq.name, acq.cost, acq.desc, () => {
+    if (!spendCash(acq.cost)) return;
+    state.acquisitions[id] = true;
+    playBuySound();
+    showToast(`🤝 ${acq.name} completed!`);
+    updateAllUI();
+  });
+}
+
+function renderBusinessesTab() {
+  const container = document.getElementById('bizContainer');
+  if (bizSubTab === 'global') {
+    container.innerHTML = `
+      <div class="card gold-border">
+        <div style="font-size:0.78rem;color:var(--text-muted);">Current Market Reach</div>
+        <div style="font-size:1.15rem;font-weight:800;color:var(--gold-bright);margin:3px 0;">
+          ${TERRITORIES[state.territoryIdx].icon} ${TERRITORIES[state.territoryIdx].name} (x${getTerritoryMult().toFixed(1)} Income)
+        </div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">Expand sequentially to scale your empire worldwide.</div>
+      </div>
+      <div class="grid-2">
+        ${TERRITORIES.map((t, idx) => {
+          const unlocked = idx <= state.territoryIdx;
+          const isNext = idx === state.territoryIdx + 1;
+          return `
+            <div class="card ${unlocked ? 'gold-border' : ''}">
+              <div class="entity-head">
+                <div class="entity-icon">${t.icon}</div>
+                <div class="entity-info">
+                  <div class="entity-title-row">
+                    <span class="entity-name">${t.name}</span>
+                    ${unlocked ? '<span class="badge-owned">ACTIVE</span>' : `<span class="entity-count">x${t.mult}</span>`}
+                  </div>
+                  <div class="entity-meta">${t.desc} • Global x${t.mult}</div>
+                </div>
+              </div>
+              <div class="entity-actions" style="margin-top:10px;">
+                ${unlocked
+                  ? `<button class="btn btn-ghost btn-sm btn-block" disabled>Territory Conquered</button>`
+                  : `<button class="btn ${isNext && state.cash >= t.cost ? 'btn-gold' : 'btn-ghost'} btn-sm btn-block" ${isNext ? '' : 'disabled'} onclick="unlockTerritory(${idx})">
+                      ${isNext ? `Expand • ${fmtMoney(t.cost)}` : 'Unlock Previous First'}
+                    </button>`}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+    return;
+  }
+
+  if (bizSubTab === 'acquisitions') {
+    container.innerHTML = `
+      <div class="card gold-border">
+        <div style="font-size:0.8rem;">Strategic M&A Multiplier: <strong style="color:var(--emerald-bright);font-family:var(--font-mono);">x${getAcquisitionMult().toFixed(2)}</strong></div>
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">Acquire competing corporations to permanently boost all business revenues.</div>
+      </div>
+      <div class="grid-2">
+        ${ACQUISITIONS.map(a => {
+          const owned = !!state.acquisitions[a.id];
+          return `
+            <div class="card ${owned ? 'gold-border' : ''}">
+              <div class="entity-head">
+                <div class="entity-icon">${a.icon}</div>
+                <div class="entity-info">
+                  <div class="entity-title-row">
+                    <span class="entity-name">${a.name}</span>
+                    ${owned ? '<span class="badge-owned">ACQUIRED</span>' : ''}
+                  </div>
+                  <div class="entity-meta">${a.desc}</div>
+                </div>
+              </div>
+              <div class="entity-actions" style="margin-top:10px;">
+                ${owned
+                  ? `<button class="btn btn-ghost btn-sm btn-block" disabled>Owned Subsidiary</button>`
+                  : `<button class="btn ${state.cash >= a.cost ? 'btn-gold' : 'btn-ghost'} btn-sm btn-block" onclick="buyAcquisition('${a.id}')">Acquire • ${fmtMoney(a.cost)}</button>`}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+    return;
+  }
+
+  // Operations (16 Businesses)
+  container.innerHTML = `<div class="grid-2">` + BUSINESS_DEFS.map(def => {
+    const b = state.businesses[def.id];
+    const st = calcBusinessStats(def);
+    const empCost = def.price * 0.45 * Math.pow(1.25, b.employees);
+    const mgrCost = def.price * 3.5;
+    const expCost = def.price * 8 * Math.pow(2.2, b.expansion);
+    const canBuy = state.cash >= st.unitPrice;
+    return `
+      <div class="card ${b.count > 0 ? 'gold-border' : ''}">
+        <div class="entity-head">
+          <div class="entity-icon">${def.icon}</div>
+          <div class="entity-info">
+            <div class="entity-title-row">
+              <span class="entity-name">${def.name}</span>
+              <span class="entity-count">Owned: ${b.count} • Lv.${b.level}</span>
+            </div>
+            <div class="entity-meta">${def.desc}</div>
+          </div>
+        </div>
+        <div class="entity-stats">
+          <div class="stat-cell"><span>Revenue/s</span><strong style="color:var(--emerald-bright)">+${fmtMoney(st.gross)}</strong></div>
+          <div class="stat-cell"><span>OpEx/s</span><strong style="color:#f87171">-${fmtMoney(st.opex)}</strong></div>
+          <div class="stat-cell"><span>Net Profit/s</span><strong style="color:var(--gold-bright)">${fmtMoney(st.net)}</strong></div>
+        </div>
+        <div style="font-size:0.68rem;color:var(--text-muted);margin-bottom:8px;">
+          Staff: ${b.employees} • Expansion: Tier ${b.expansion} • Manager: ${b.manager ? '<span style="color:var(--emerald-bright)">✅ Hired</span>' : 'None'}
+        </div>
+        <div class="entity-actions">
+          <button class="btn ${canBuy ? 'btn-emerald' : 'btn-ghost'} btn-sm" onclick="buyBusiness('${def.id}')">
+            ${b.count === 0 ? 'Buy' : '+1 Unit'} • ${fmtMoney(st.unitPrice)}
+          </button>
+          ${b.count > 0 ? `
+            <button class="btn ${state.cash >= st.upgradeCost ? 'btn-gold' : 'btn-ghost'} btn-sm" onclick="upgradeBusiness('${def.id}')">
+              ⬆ Lv • ${fmtMoney(st.upgradeCost)}
+            </button>
+            <button class="btn ${state.cash >= empCost ? 'btn-blue' : 'btn-ghost'} btn-sm" onclick="hireBizEmployee('${def.id}')">
+              👥 Staff • ${fmtMoney(empCost)}
+            </button>
+            ${!b.manager ? `<button class="btn ${state.cash >= mgrCost ? 'btn-gold' : 'btn-ghost'} btn-sm" onclick="hireBizManager('${def.id}')">👔 Mgr • ${fmtMoney(mgrCost)}</button>` : ''}
+            <button class="btn ${state.cash >= expCost ? 'btn-gold' : 'btn-ghost'} btn-sm" onclick="expandBusiness('${def.id}')">
+              🌐 Expand • ${fmtMoney(expCost)}
+            </button>
+          ` : ''}
+        </div>
+      </div>`;
+  }).join('') + `</div>`;
+}
+
+// ---------- RENDER: REAL ESTATE ----------
+
+function buyRealEstate(id) {
+  const def = REAL_ESTATE_DEFS.find(r => r.id === id);
+  const st = calcRealEstateStats(def);
+  confirmExpensiveAction(`Purchase ${def.name}`, st.unitPrice, def.desc, () => {
+    if (!spendCash(st.unitPrice)) return;
+    state.realEstate[id].count++;
+    playBuySound();
+    updateAllUI();
+  });
+}
+
+function renovateRealEstate(id) {
+  const def = REAL_ESTATE_DEFS.find(r => r.id === id);
+  const r = state.realEstate[id];
+  const cost = def.price * 0.6 * Math.pow(1.6, r.renoLevel);
+  confirmExpensiveAction(`Renovate ${def.name}`, cost, `Increases rental yield by +45% and property value by +25%.`, () => {
+    if (!spendCash(cost)) return;
+    r.renoLevel++;
+    playBuySound();
+    updateAllUI();
+  });
+}
+
+function expandRealEstate(id) {
+  const def = REAL_ESTATE_DEFS.find(r => r.id === id);
+  const r = state.realEstate[id];
+  const cost = def.price * 2.5 * Math.pow(1.9, r.expansion);
+  confirmExpensiveAction(`Expand ${def.name}`, cost, `Adds extra floors/wings (+75% rent & +50% asset value).`, () => {
+    if (!spendCash(cost)) return;
+    r.expansion++;
+    playBuySound();
+    updateAllUI();
+  });
+}
+
+function manageRealEstate(id) {
+  const def = REAL_ESTATE_DEFS.find(r => r.id === id);
+  const r = state.realEstate[id];
+  if (r.managed) return;
+  const cost = def.price * 1.8;
+  confirmExpensiveAction(`Hire Property Management`, cost, `Boosts rental income by +35% automatically.`, () => {
+    if (!spendCash(cost)) return;
+    r.managed = true;
+    playBuySound();
+    updateAllUI();
+  });
+}
+
+function sellRealEstate(id) {
+  const def = REAL_ESTATE_DEFS.find(r => r.id === id);
+  const r = state.realEstate[id];
+  if (r.count <= 0) return;
+  const st = calcRealEstateStats(def);
+  const singleVal = st.value / r.count;
+  showModal(
+    `Sell 1x ${def.name}?`,
+    `Current appreciated market valuation for 1 unit is <strong style="color:var(--emerald-bright);font-family:var(--font-mono);">${fmtMoney(singleVal)}</strong>.<br>Selling liquidates 1 unit into cash immediately.`,
+    [
+      { label: 'Keep Property', cls: 'btn-ghost', onClick: closeModal },
+      { label: `Sell for ${fmtMoney(singleVal)}`, cls: 'btn-crimson', onClick: () => {
+        r.count--;
+        if (r.count === 0) { r.renoLevel = 0; r.expansion = 0; r.managed = false; r.appreciation = 1.0; }
+        state.cash += singleVal;
+        state.totalEarned += singleVal;
+        closeModal();
+        playBuySound();
+        showToast(`Sold ${def.name} for ${fmtMoney(singleVal)}!`);
+        updateAllUI();
+      }}
+    ]
+  );
+}
+
+function renderRealEstateTab() {
+  const eco = calcEconomyTotals();
+  document.getElementById('realEstateSummary').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div>
+        <div style="font-size:0.68rem;color:var(--text-muted);">REAL ESTATE VALUE</div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--gold-bright);font-family:var(--font-mono);">${fmtMoney(eco.reValue)}</div>
+      </div>
+      <div>
+        <div style="font-size:0.68rem;color:var(--text-muted);">RENTAL INCOME / SEC</div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--emerald-bright);font-family:var(--font-mono);">+${fmtMoney(eco.reRent)}/s</div>
+      </div>
+    </div>`;
+
+  document.getElementById('realEstateList').innerHTML = REAL_ESTATE_DEFS.map(def => {
+    const r = state.realEstate[def.id];
+    const st = calcRealEstateStats(def);
+    const renoCost = def.price * 0.6 * Math.pow(1.6, r.renoLevel);
+    const expCost = def.price * 2.5 * Math.pow(1.9, r.expansion);
+    const mgrCost = def.price * 1.8;
+    const appPct = ((r.appreciation - 1) * 100).toFixed(1);
+    return `
+      <div class="card ${r.count > 0 ? 'gold-border' : ''}">
+        <div class="entity-head">
+          <div class="entity-icon">${def.icon}</div>
+          <div class="entity-info">
+            <div class="entity-title-row">
+              <span class="entity-name">${def.name}</span>
+              <span class="entity-count">Owned: ${r.count}</span>
+            </div>
+            <div class="entity-meta">${def.desc}</div>
+          </div>
+        </div>
+        <div class="entity-stats">
+          <div class="stat-cell"><span>Rent / sec</span><strong style="color:var(--emerald-bright)">+${fmtMoney(st.rent)}</strong></div>
+          <div class="stat-cell"><span>Market Value</span><strong style="color:var(--gold-bright)">${fmtMoney(st.value)}</strong></div>
+          <div class="stat-cell"><span>Appreciation</span><strong style="color:${r.appreciation>=1?'var(--emerald-bright)':'#f87171'}">${r.appreciation>=1?'+':''}${appPct}%</strong></div>
+        </div>
+        <div class="entity-actions">
+          <button class="btn ${state.cash >= st.unitPrice ? 'btn-emerald' : 'btn-ghost'} btn-sm" onclick="buyRealEstate('${def.id}')">
+            Buy • ${fmtMoney(st.unitPrice)}
+          </button>
+          ${r.count > 0 ? `
+            <button class="btn ${state.cash >= renoCost ? 'btn-gold' : 'btn-ghost'} btn-sm" onclick="renovateRealEstate('${def.id}')">🔨 Reno • ${fmtMoney(renoCost)}</button>
+            <button class="btn ${state.cash >= expCost ? 'btn-blue' : 'btn-ghost'} btn-sm" onclick="expandRealEstate('${def.id}')">📐 Expand • ${fmtMoney(expCost)}</button>
+            ${!r.managed ? `<button class="btn ${state.cash >= mgrCost ? 'btn-gold' : 'btn-ghost'} btn-sm" onclick="manageRealEstate('${def.id}')">🔑 Mgmt • ${fmtMoney(mgrCost)}</button>` : ''}
+            <button class="btn btn-crimson btn-sm" onclick="sellRealEstate('${def.id}')">Sell 1</button>
+          ` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ---------- RENDER: INVESTMENTS & LIVE CHART ----------
+
+function selectMarketAsset(id) {
+  state.selectedAsset = id;
+  renderInvestmentsTab();
+}
+
+function buyAsset(id, cashFractionOrQty, isCashFrac = false) {
+  const m = state.market[id];
+  const def = MARKET_ASSET_DEFS.find(a => a.id === id);
+  let qty = cashFractionOrQty;
+  if (isCashFrac) {
+    const budget = state.cash * cashFractionOrQty;
+    qty = Math.floor((budget / m.price) * 10000) / 10000;
+    if (def.cat !== 'Crypto' && def.cat !== 'Gold') qty = Math.floor(qty);
+  }
+  if (qty <= 0) { showToast('Insufficient cash for minimum trade!'); return; }
+  const cost = qty * m.price;
+  if (cost > state.cash + 1e-6) { showToast('Insufficient funds!'); return; }
+
+  const doTrade = () => {
+    if (!spendCash(cost)) return;
+    if (!state.portfolio[id]) state.portfolio[id] = { qty: 0, avgCost: 0 };
+    const pos = state.portfolio[id];
+    const totalCost = pos.qty * pos.avgCost + cost;
+    pos.qty += qty;
+    pos.avgCost = totalCost / pos.qty;
+    playBuySound();
+    showToast(`Bought ${qty.toFixed(def.cat==='Crypto'?3:0)} ${id} for ${fmtMoney(cost)}`);
+    updateAllUI();
+  };
+
+  if (cost > 100000 && cost > state.cash * 0.5) {
+    confirmExpensiveAction(`Buy ${id}`, cost, `Execute virtual market order for ${qty.toFixed(2)} units of ${def.name}.`, doTrade);
+  } else {
+    doTrade();
+  }
+}
+
+function sellAsset(id, frac) {
+  const pos = state.portfolio[id];
+  const m = state.market[id];
+  if (!pos || pos.qty <= 0) return;
+  const sellQty = frac === 1 ? pos.qty : pos.qty * frac;
+  const proceeds = sellQty * m.price;
+  const pnl = (m.price - pos.avgCost) * sellQty;
+
+  pos.qty -= sellQty;
+  if (pos.qty < 1e-6) { pos.qty = 0; pos.avgCost = 0; }
+  state.cash += proceeds;
+  state.realizedTradingPnL += pnl;
+  playBuySound();
+  showToast(`Sold ${id} for ${fmtMoney(proceeds)} (${pnl>=0?'+':''}${fmtMoney(pnl)} P&L)`);
+  updateAllUI();
+}
+
+function takeLoan(amount) {
+  const eco = calcEconomyTotals();
+  const maxCredit = Math.max(10000, eco.totalAssets * 0.5);
+  if (state.loanDebt + amount > maxCredit) {
+    showToast(`Credit limit reached! Max debt: ${fmtMoney(maxCredit)}`);
+    return;
+  }
+  state.loanDebt += amount;
+  state.cash += amount;
+  playBuySound();
+  showToast(`🏦 Borrowed ${fmtMoney(amount)} corporate credit.`);
+  updateAllUI();
+}
+
+function repayLoan(frac) {
+  if (state.loanDebt <= 0) return;
+  const amt = Math.min(state.cash, state.loanDebt * frac);
+  if (amt <= 0) { showToast('No cash to repay!'); return; }
+  state.cash -= amt;
+  state.loanDebt = Math.max(0, state.loanDebt - amt);
+  playBuySound();
+  showToast(`Repaid ${fmtMoney(amt)} of corporate debt!`);
+  updateAllUI();
+}
+
+function drawMarketChart(id) {
+  const canvas = document.getElementById('marketChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const hist = state.market[id].history;
+  const w = rect.width, h = rect.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const min = Math.min(...hist) * 0.985;
+  const max = Math.max(...hist) * 1.015;
+  const range = Math.max(0.01, max - min);
+  const up = hist[hist.length - 1] >= hist[0];
+  const stroke = up ? '#34d399' : '#f87171';
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 3; i++) {
+    const y = (h / 4) * i;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+
+  // Line + Fill
+  const padX = 8, padY = 14;
+  const stepX = (w - padX * 2) / (hist.length - 1);
+
+  ctx.beginPath();
+  hist.forEach((p, idx) => {
+    const x = padX + idx * stepX;
+    const y = h - padY - ((p - min) / range) * (h - padY * 2);
+    if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+
+  // Gradient fill under line
+  ctx.lineTo(padX + (hist.length - 1) * stepX, h);
+  ctx.lineTo(padX, h);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, up ? 'rgba(52, 211, 153, 0.28)' : 'rgba(248, 113, 113, 0.28)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = grad;
+  ctx.fill();
+}
+
+function renderInvestmentsTab() {
+  const container = document.getElementById('investContainer');
+  const eco = calcEconomyTotals();
+
+  if (invSubTab === 'holdings') {
+    const ownedList = MARKET_ASSET_DEFS.filter(a => (state.portfolio[a.id]?.qty || 0) > 0);
+    container.innerHTML = `
+      <div class="card gold-border">
+        <div class="kv-row"><span>Portfolio Value</span><strong style="color:var(--gold-bright)">${fmtMoney(eco.portfolioValue)}</strong></div>
+        <div class="kv-row"><span>Realized Trading P&L</span><strong style="color:${state.realizedTradingPnL>=0?'var(--emerald-bright)':'#f87171'}">${state.realizedTradingPnL>=0?'+':''}${fmtMoney(state.realizedTradingPnL)}</strong></div>
+        <div class="kv-row"><span>Total Dividends Paid</span><strong style="color:var(--blue-accent)">${fmtMoney(state.stats.dividendsEarned)}</strong></div>
+      </div>
+      ${ownedList.length === 0 ? `<div class="card" style="text-align:center;color:var(--text-muted);padding:24px;">No active holdings yet. Buy stocks, crypto, gold, or bonds in the Live Market!</div>` :
+        `<div class="grid-2">` + ownedList.map(def => {
+          const pos = state.portfolio[def.id];
+          const cur = state.market[def.id].price;
+          const val = pos.qty * cur;
+          const pnl = (cur - pos.avgCost) * pos.qty;
+          const pnlPct = ((cur - pos.avgCost) / pos.avgCost) * 100;
+          return `
+            <div class="card gold-border">
+              <div class="entity-head">
+                <div class="entity-icon">${def.icon}</div>
+                <div class="entity-info">
+                  <div class="entity-title-row">
+                    <span class="entity-name">${def.name} (${def.id})</span>
+                    <span class="entity-count">${pos.qty.toFixed(def.cat==='Crypto'?3:0)}</span>
+                  </div>
+                  <div class="entity-meta">Avg Cost: ${fmtMoney(pos.avgCost)} • Current: ${fmtMoney(cur)}</div>
+                </div>
+              </div>
+              <div class="entity-stats">
+                <div class="stat-cell"><span>Market Value</span><strong style="color:var(--gold-bright)">${fmtMoney(val)}</strong></div>
+                <div class="stat-cell"><span>Unrealized P&L</span><strong style="color:${pnl>=0?'var(--emerald-bright)':'#f87171'}">${pnl>=0?'+':''}${fmtMoney(pnl)}</strong></div>
+                <div class="stat-cell"><span>Return %</span><strong style="color:${pnlPct>=0?'var(--emerald-bright)':'#f87171'}">${pnlPct>=0?'+':''}${pnlPct.toFixed(1)}%</strong></div>
+              </div>
+              <div class="entity-actions">
+                <button class="btn btn-ghost btn-sm" onclick="sellAsset('${def.id}', 0.5)">Sell 50%</button>
+                <button class="btn btn-crimson btn-sm" onclick="sellAsset('${def.id}', 1)">Sell All</button>
+              </div>
+            </div>`;
+        }).join('') + `</div>`
+      }`;
+    return;
+  }
+
+  if (invSubTab === 'loans') {
+    const maxCredit = Math.max(10000, eco.totalAssets * 0.5);
+    const avail = Math.max(0, maxCredit - state.loanDebt);
+    const tierLoan = Math.max(5000, Math.floor(avail * 0.25));
+    container.innerHTML = `
+      <div class="card gold-border">
+        <div class="section-title" style="margin-bottom:8px;">🏦 Corporate Credit & Leverage</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">
+          Leverage virtual credit lines to accelerate business & real estate acquisitions. Interest is charged at 0.25%/sec.
+        </div>
+        <div class="kv-row"><span>Total Credit Limit (50% Assets)</span><strong>${fmtMoney(maxCredit)}</strong></div>
+        <div class="kv-row"><span>Current Liabilities (Debt)</span><strong style="color:#f87171">${fmtMoney(state.loanDebt)}</strong></div>
+        <div class="kv-row"><span>Interest Expense / sec</span><strong style="color:#f87171">-${fmtMoney(eco.loanInterest)}/s</strong></div>
+        <div class="entity-actions" style="margin-top:12px;">
+          <button class="btn btn-blue btn-sm" onclick="takeLoan(${tierLoan})" ${avail < 1000 ? 'disabled' : ''}>Borrow ${fmtMoney(tierLoan)}</button>
+          <button class="btn btn-emerald btn-sm" onclick="repayLoan(0.5)" ${state.loanDebt<=0?'disabled':''}>Repay 50%</button>
+          <button class="btn btn-gold btn-sm" onclick="repayLoan(1)" ${state.loanDebt<=0?'disabled':''}>Repay All</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // Live Market View
+  const selId = state.selectedAsset || 'APXT';
+  const selDef = MARKET_ASSET_DEFS.find(a => a.id === selId);
+  const selMkt = state.market[selId];
+  const selPos = state.portfolio[selId] || { qty: 0, avgCost: 0 };
+  const chgPct = ((selMkt.price - selMkt.prevPrice) / selMkt.prevPrice) * 100;
+
+  container.innerHTML = `
+    <div class="card gold-border">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:0.7rem;color:var(--text-muted);">${selDef.cat.toUpperCase()} • ${selDef.id}</div>
+          <div style="font-size:1.05rem;font-weight:800;">${selDef.icon} ${selDef.name}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:var(--font-mono);font-size:1.15rem;font-weight:800;color:var(--gold-bright);">${fmtMoney(selMkt.price)}</div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:${chgPct>=0?'var(--emerald-bright)':'#f87171'};">${chgPct>=0?'▲ +':'▼ '}${chgPct.toFixed(2)}%</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="marketChart"></canvas>
+      </div>
+      <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:8px;">
+        ${selDef.desc} • Yield: ${(selDef.div*100).toFixed(1)}%/tick • Owned: <strong style="color:#fff;">${selPos.qty.toFixed(selDef.cat==='Crypto'?3:0)}</strong> (${fmtMoney(selPos.qty * selMkt.price)})
+      </div>
+      <div class="entity-actions">
+        <button class="btn btn-emerald btn-sm" onclick="buyAsset('${selId}', 0.1, true)">Buy 10% Cash</button>
+        <button class="btn btn-emerald btn-sm" onclick="buyAsset('${selId}', 0.5, true)">Buy 50% Cash</button>
+        <button class="btn btn-gold btn-sm" onclick="buyAsset('${selId}', 1.0, true)">Buy MAX</button>
+        <button class="btn btn-crimson btn-sm" ${selPos.qty<=0?'disabled':''} onclick="sellAsset('${selId}', 1)">Sell All</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">🌐 Global Exchanges</div>
+      <span style="font-size:0.72rem;color:var(--text-muted);">Tap asset to chart</span>
+    </div>
+    <div class="grid-2">
+      ${MARKET_ASSET_DEFS.map(def => {
+        const m = state.market[def.id];
+        const dPct = ((m.price - m.prevPrice) / m.prevPrice) * 100;
+        const pos = state.portfolio[def.id]?.qty || 0;
+        return `
+          <div class="card ${def.id===selId?'gold-border':''}" style="cursor:pointer;" onclick="selectMarketAsset('${def.id}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:1.3rem;">${def.icon}</span>
+                <div>
+                  <div style="font-weight:800;font-size:0.86rem;">${def.id} <span style="font-size:0.68rem;color:var(--text-muted);">• ${def.cat}</span></div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);">${def.name}</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-mono);font-weight:700;font-size:0.88rem;">${fmtMoney(m.price)}</div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:${dPct>=0?'var(--emerald-bright)':'#f87171'};">
+                  ${dPct>=0?'+':''}${dPct.toFixed(2)}%
+                </div>
+              </div>
+            </div>
+            ${pos > 0 ? `<div style="font-size:0.68rem;color:var(--gold-bright);margin-top:5px;">Owned: ${pos.toFixed(def.cat==='Crypto'?3:0)} (${fmtMoney(pos*m.price)})</div>` : ''}
+          </div>`;
+      }).join('')}
+    </div>`;
+
+  requestAnimationFrame(() => drawMarketChart(selId));
+}
+
+// ---------- RENDER: LUXURY & LIFESTYLE ----------
+
+function buyOrUpgradeLuxury(cat, id) {
+  const item = LUXURY_DEFS[cat].find(i => i.id === id);
+  const owned = state.luxury[id] || { level: 0 };
+  if (owned.level >= 5) return;
+  const cost = item.price * Math.pow(1.75, owned.level);
+  const actionLabel = owned.level === 0 ? `Purchase ${item.name}` : `Upgrade ${item.name} (Tier ${owned.level + 1})`;
+  confirmExpensiveAction(actionLabel, cost, `${item.desc}<br>Boosts global empire prestige & income multiplier!`, () => {
+    if (!spendCash(cost)) return;
+    state.luxury[id] = { level: owned.level + 1 };
+    playBuySound();
+    showToast(`✨ ${owned.level===0?'Acquired':'Upgraded'} ${item.name}!`);
+    updateAllUI();
+  });
+}
+
+function renderLuxuryTab() {
+  const mult = getAllLuxuryMultiplier();
+  const allCats = [...LUXURY_DEFS.cars, ...LUXURY_DEFS.aviation, ...LUXURY_DEFS.marine, ...LUXURY_DEFS.lifestyle];
+  const ownedCount = allCats.filter(i => (state.luxury[i.id]?.level || 0) > 0).length;
+
+  document.getElementById('luxurySummary').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:0.68rem;color:var(--text-muted);">LUXURY PRESTIGE MULTIPLIER</div>
+        <div style="font-size:1.15rem;font-weight:800;color:var(--gold-bright);font-family:var(--font-mono);">x${mult.toFixed(2)} Global Income</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.68rem;color:var(--text-muted);">COLLECTION</div>
+        <div style="font-size:1.05rem;font-weight:800;color:var(--emerald-bright);">${ownedCount} / ${allCats.length}</div>
+      </div>
+    </div>`;
+
+  const container = document.getElementById('luxuryContainer');
+
+  if (luxSubTab === 'gallery') {
+    const ownedItems = [];
+    Object.entries(LUXURY_DEFS).forEach(([cat, arr]) => {
+      arr.forEach(item => {
+        if ((state.luxury[item.id]?.level || 0) > 0) ownedItems.push({ ...item, cat, level: state.luxury[item.id].level });
+      });
+    });
+    if (ownedItems.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center;padding:28px;color:var(--text-muted);">Your private vault & garage are empty. Purchase cars, jets, yachts, or mansions to build your billionaire showcase!</div>`;
+      return;
+    }
+    container.innerHTML = `<div class="grid-3">` + ownedItems.map(item => `
+      <div class="card gold-border" style="text-align:center;">
+        <div style="font-size:2.6rem;margin:6px 0;">${item.icon}</div>
+        <div style="font-weight:800;font-size:0.92rem;color:var(--gold-bright);">${item.name}</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);margin:4px 0;">Tier ${item.level}/5 • +${Math.round(item.mult*(1+(item.level-1)*0.35)*100)}% Prestige</div>
+        <div style="font-size:0.7rem;color:var(--emerald-bright);">Resale Value: ${fmtMoney(item.price * item.level * 0.85)}</div>
+      </div>`).join('') + `</div>`;
+    return;
+  }
+
+  const list = LUXURY_DEFS[luxSubTab] || [];
+  container.innerHTML = `<div class="grid-2">` + list.map(item => {
+    const lvl = state.luxury[item.id]?.level || 0;
+    const maxed = lvl >= 5;
+    const cost = item.price * Math.pow(1.75, lvl);
+    const curBonus = Math.round(item.mult * (1 + Math.max(0, lvl - 1) * 0.35) * 100);
+    return `
+      <div class="card ${lvl > 0 ? 'gold-border' : ''}">
+        <div class="entity-head">
+          <div class="entity-icon">${item.icon}</div>
+          <div class="entity-info">
+            <div class="entity-title-row">
+              <span class="entity-name">${item.name}</span>
+              ${lvl > 0 ? `<span class="badge-owned">Tier ${lvl}/5</span>` : ''}
+            </div>
+            <div class="entity-meta">${item.desc}</div>
+            <div style="font-size:0.72rem;color:var(--gold-bright);margin-top:4px;font-weight:700;">
+              Empire Bonus: +${lvl>0?curBonus:Math.round(item.mult*100)}% All Income
+            </div>
+          </div>
+        </div>
+        <div class="entity-actions" style="margin-top:10px;">
+          <button class="btn ${!maxed && state.cash >= cost ? 'btn-gold' : 'btn-ghost'} btn-sm btn-block" ${maxed ? 'disabled' : ''} onclick="buyOrUpgradeLuxury('${luxSubTab}', '${item.id}')">
+            ${maxed ? '✨ MAX BESPOKE TIER' : `${lvl === 0 ? 'Acquire' : 'Upgrade Tier ' + (lvl+1)} • ${fmtMoney(cost)}`}
+          </button>
+        </div>
+      </div>`;
+  }).join('') + `</div>`;
+}
+
+// ---------- RENDER: PORTFOLIO (FINANCIAL DASHBOARD & C-SUITE) ----------
+
+function hireExecutive(id) {
+  const ex = EXECUTIVES.find(e => e.id === id);
+  if (!ex || state.executives[id]) return;
+  confirmExpensiveAction(`Appoint ${ex.role}`, ex.cost, `${ex.bonus}<br>Ongoing Salary: ${fmtMoney(ex.salary)}/sec`, () => {
+    if (!spendCash(ex.cost)) return;
+    state.executives[id] = true;
+    playBuySound();
+    showToast(`👔 Appointed ${ex.role}!`);
+    updateAllUI();
+  });
+}
+
+function renderPortfolioTab() {
+  const container = document.getElementById('portfolioContainer');
+  const eco = calcEconomyTotals();
+
+  if (portSubTab === 'executives') {
+    container.innerHTML = `
+      <div class="card gold-border">
+        <div style="font-size:0.8rem;">Executive Leadership Suite</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">Hire world-class executives to automate strategy, slash expenses, and multiply empire profits.</div>
+      </div>
+      <div class="grid-2">
+        ${EXECUTIVES.map(ex => {
+          const hired = !!state.executives[ex.id];
+          return `
+            <div class="card ${hired ? 'gold-border' : ''}">
+              <div class="entity-head">
+                <div class="entity-icon">${ex.icon}</div>
+                <div class="entity-info">
+                  <div class="entity-title-row">
+                    <span class="entity-name">${ex.role}</span>
+                    ${hired ? '<span class="badge-owned">ACTIVE</span>' : ''}
+                  </div>
+                  <div class="entity-meta">${ex.bonus}</div>
+                  <div style="font-size:0.7rem;color:#fca5a5;margin-top:3px;">Salary: ${fmtMoney(ex.salary)}/sec</div>
+                </div>
+              </div>
+              <div class="entity-actions" style="margin-top:10px;">
+                ${hired
+                  ? `<button class="btn btn-ghost btn-sm btn-block" disabled>On Board of Directors</button>`
+                  : `<button class="btn ${state.cash >= ex.cost ? 'btn-gold' : 'btn-ghost'} btn-sm btn-block" onclick="hireExecutive('${ex.id}')">Hire • ${fmtMoney(ex.cost)}</button>`}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+    return;
+  }
+
+  // Financial Dashboard
+  container.innerHTML = `
+    <div class="card gold-border">
+      <div class="section-title" style="margin-bottom:8px;">💎 Balance Sheet</div>
+      <div class="kv-row"><span>Available Cash</span><strong style="color:var(--emerald-bright)">${fmtMoney(state.cash)}</strong></div>
+      <div class="kv-row"><span>Business Valuation</span><strong>${fmtMoney(eco.bizValue)}</strong></div>
+      <div class="kv-row"><span>Real Estate Value</span><strong>${fmtMoney(eco.reValue)}</strong></div>
+      <div class="kv-row"><span>Investment Portfolio</span><strong>${fmtMoney(eco.portfolioValue)}</strong></div>
+      <div class="kv-row"><span>Luxury Collection Value</span><strong>${fmtMoney(eco.luxuryValue)}</strong></div>
+      <div class="kv-row" style="border-top:1px solid var(--border-gold);padding-top:9px;margin-top:4px;">
+        <span style="font-weight:700;">Total Assets</span><strong style="color:var(--blue-accent)">${fmtMoney(eco.totalAssets)}</strong>
+      </div>
+      <div class="kv-row"><span>Total Liabilities (Debt)</span><strong style="color:#f87171">-${fmtMoney(state.loanDebt)}</strong></div>
+      <div class="kv-row" style="font-size:0.95rem;">
+        <span style="font-weight:800;color:var(--gold-bright);">TOTAL NET WORTH</span>
+        <strong style="color:var(--gold-bright);">${fmtMoney(eco.netWorth)}</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-bottom:8px;">⚡ Cashflow Statement (Per Second)</div>
+      <div class="kv-row"><span>Business Gross Revenue</span><strong style="color:var(--emerald-bright)">+${fmtMoney(eco.bizGross)}/s</strong></div>
+      <div class="kv-row"><span>Real Estate Rental Income</span><strong style="color:var(--emerald-bright)">+${fmtMoney(eco.reRent)}/s</strong></div>
+      <div class="kv-row"><span>Auto-Tap AI Drones</span><strong style="color:var(--emerald-bright)">+${fmtMoney(eco.autoTapIncome)}/s</strong></div>
+      <div class="kv-row"><span>Business Operating Expenses</span><strong style="color:#f87171">-${fmtMoney(eco.bizOpex)}/s</strong></div>
+      <div class="kv-row"><span>Executive Salaries</span><strong style="color:#f87171">-${fmtMoney(eco.execSalary)}/s</strong></div>
+      <div class="kv-row"><span>Loan Interest</span><strong style="color:#f87171">-${fmtMoney(eco.loanInterest)}/s</strong></div>
+      <div class="kv-row" style="border-top:1px solid var(--border-subtle);padding-top:9px;margin-top:4px;font-size:0.92rem;">
+        <span style="font-weight:800;">NET PASSIVE PROFIT</span>
+        <strong style="color:${eco.netProfitPerSec>=0?'var(--emerald-bright)':'#f87171'}">${eco.netProfitPerSec>=0?'+':''}${fmtMoney(eco.netProfitPerSec)}/s</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-bottom:8px;">✖️ Active Empire Multipliers</div>
+      <div class="kv-row"><span>Prestige Legacy Bonus</span><strong style="color:var(--gold-bright)">x${state.prestigeMultiplier.toFixed(2)}</strong></div>
+      <div class="kv-row"><span>Territory Expansion</span><strong>x${getTerritoryMult().toFixed(2)}</strong></div>
+      <div class="kv-row"><span>Luxury Lifestyle Status</span><strong>x${getAllLuxuryMultiplier().toFixed(2)}</strong></div>
+      <div class="kv-row"><span>M&A Acquisitions</span><strong>x${getAcquisitionMult().toFixed(2)}</strong></div>
+      <div class="kv-row"><span>Combined Global Multiplier</span><strong style="color:var(--emerald-bright)">x${getGlobalMultiplier().toFixed(2)}</strong></div>
+    </div>`;
+}
+
+// ---------- RENDER: PROFILE, ACHIEVEMENTS, DAILY, PRESTIGE ----------
+
+function canClaimDaily() {
+  return Date.now() - state.lastDailyClaim >= 20 * 3600 * 1000; // 20h cooldown
+}
+
+function claimDailyReward() {
+  if (!canClaimDaily()) return;
+  state.dailyStreak = (state.dailyStreak % 7) + 1;
+  state.lastDailyClaim = Date.now();
+  const eco = calcEconomyTotals();
+  const baseReward = Math.max(500, eco.netProfitPerSec * 300, eco.netWorth * 0.05);
+  const reward = baseReward * (1 + state.dailyStreak * 0.25);
+  state.cash += reward;
+  state.totalEarned += reward;
+  playBuySound();
+  showToast(`🎁 Day ${state.dailyStreak} Reward Claimed: +${fmtMoney(reward)}!`);
+  updateAllUI();
+}
+
+function getPendingPrestigeGain() {
+  const nw = calcNetWorth();
+  if (nw < 1e7) return 0; // Requires $10M Net Worth
+  return Math.floor(Math.pow(nw / 1e7, 0.35) * 10) / 10;
+}
+
+function triggerPrestige() {
+  const gain = getPendingPrestigeGain();
+  if (gain <= 0) return;
+  showModal(
+    '♻️ IPO & Prestige Dynasty (New Game+)',
+    `Reset your cash, businesses, properties, and investments to launch a brand-new Legacy Empire with a permanent <strong style="color:var(--gold-bright);">+${gain.toFixed(1)}x</strong> income multiplier!<br><br>
+     New Permanent Multiplier: <strong style="color:var(--emerald-bright);">x${(state.prestigeMultiplier + gain).toFixed(2)}</strong>`,
+    [
+      { label: 'Not Yet', cls: 'btn-ghost', onClick: closeModal },
+      { label: 'Prestige Now!', cls: 'btn-gold', onClick: () => {
+        const keepSettings = { ...state.settings };
+        const keepAch = { ...state.achievements };
+        const newMult = state.prestigeMultiplier + gain;
+        const newCount = state.prestigeCount + 1;
+        state = createDefaultState();
+        state.prestigeMultiplier = newMult;
+        state.prestigeCount = newCount;
+        state.settings = keepSettings;
+        state.achievements = keepAch;
+        closeModal();
+        saveGame();
+        playBuySound();
+        showToast(`👑 Dynasty Reborn! Permanent x${newMult.toFixed(2)} Multiplier!`);
+        switchTab('home');
+        updateAllUI();
+      }}
+    ]
+  );
+}
+
+function triggerHardReset() {
+  showModal(
+    '⚠️ Hard Reset Game?',
+    `This will permanently erase ALL progress, prestige multipliers, achievements, and saves. This cannot be undone.`,
+    [
+      { label: 'Cancel', cls: 'btn-ghost', onClick: closeModal },
+      { label: 'Erase Everything', cls: 'btn-crimson', onClick: () => {
+        localStorage.removeItem(SAVE_KEY);
+        state = createDefaultState();
+        closeModal();
+        saveGame();
+        switchTab('home');
+        updateAllUI();
+        showToast('Game reset to $0!');
+      }}
+    ]
+  );
+}
+
+function toggleSound() {
+  state.settings.sound = !state.settings.sound;
+  saveGame();
+  updateHUD();
+  if (profSubTab === 'settings' && currentTab === 'profile') renderProfileTab();
+}
+
+function toggleSetting(key) {
+  state.settings[key] = !state.settings[key];
+  saveGame();
+  renderProfileTab();
+  updateHUD();
+}
+
+function renderProfileTab() {
+  const container = document.getElementById('profileContainer');
+  const eco = calcEconomyTotals();
+
+  if (profSubTab === 'achievements') {
+    const unlockedCount = Object.values(state.achievements).filter(Boolean).length;
+    container.innerHTML = `
+      <div class="card gold-border">
+        <div style="font-weight:800;">🎖️ Achievements Unlocked: ${unlockedCount} / ${ACHIEVEMENTS.length}</div>
+      </div>
+      <div class="grid-2">
+        ${ACHIEVEMENTS.map(a => {
+          const done = !!state.achievements[a.id];
+          return `
+            <div class="card ${done ? 'gold-border' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:0.86rem;color:${done?'var(--gold-bright)':'var(--text-main)'}">${done?'🏆':'🔒'} ${a.name}</strong>
+                <span style="font-size:0.7rem;color:var(--emerald-bright);font-family:var(--font-mono);">+${fmtMoney(a.reward)}</span>
+              </div>
+              <div style="font-size:0.73rem;color:var(--text-muted);margin-top:4px;">${a.desc}</div>
+            </div>`;
+        }).join('')}
+      </div>`;
+    return;
+  }
+
+  if (profSubTab === 'prestige') {
+    const gain = getPendingPrestigeGain();
+    container.innerHTML = `
+      <div class="card gold-border">
+        <div class="section-title" style="margin-bottom:8px;">♻️ Billionaire Legacy (New Game+)</div>
+        <div style="font-size:0.8rem;color:#cbd5e1;line-height:1.5;margin-bottom:12px;">
+          Once your Net Worth reaches <strong>$10.00M</strong>, you can take your empire public via a Mega-IPO and reincarnate with a permanent global income multiplier!
+        </div>
+        <div class="kv-row"><span>Prestiges Completed</span><strong>${state.prestigeCount}</strong></div>
+        <div class="kv-row"><span>Current Legacy Multiplier</span><strong style="color:var(--gold-bright)">x${state.prestigeMultiplier.toFixed(2)}</strong></div>
+        <div class="kv-row"><span>Pending Prestige Gain</span><strong style="color:var(--emerald-bright)">+${gain.toFixed(2)}x</strong></div>
+        <button class="btn ${gain>0?'btn-gold':'btn-ghost'} btn-block" style="margin-top:12px;" ${gain<=0?'disabled':''} onclick="triggerPrestige()">
+          ${gain > 0 ? `Prestige Now (+${gain.toFixed(2)}x Permanent)` : 'Reach $10M Net Worth to Unlock'}
+        </button>
+      </div>`;
+    return;
+  }
+
+  if (profSubTab === 'settings') {
+    container.innerHTML = `
+      <div class="card">
+        <div class="section-title" style="margin-bottom:10px;">⚙️ Preferences & Data</div>
+        <div class="kv-row">
+          <span>Sound Effects</span>
+          <button class="btn btn-sm ${state.settings.sound?'btn-emerald':'btn-ghost'}" onclick="toggleSetting('sound')">${state.settings.sound?'ON':'OFF'}</button>
+        </div>
+        <div class="kv-row">
+          <span>Haptic Vibration</span>
+          <button class="btn btn-sm ${state.settings.haptics?'btn-emerald':'btn-ghost'}" onclick="toggleSetting('haptics')">${state.settings.haptics?'ON':'OFF'}</button>
+        </div>
+        <div class="kv-row">
+          <span>Confirm Expensive Purchases</span>
+          <button class="btn btn-sm ${state.settings.confirmExpensive?'btn-emerald':'btn-ghost'}" onclick="toggleSetting('confirmExpensive')">${state.settings.confirmExpensive?'ON':'OFF'}</button>
+        </div>
+        <div class="entity-actions" style="margin-top:14px;">
+          <button class="btn btn-blue btn-sm" onclick="saveGame();showToast('💾 Progress Saved!')">Manual Save</button>
+          <button class="btn btn-crimson btn-sm" onclick="triggerHardReset()">Hard Reset Save</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // Overview + Daily Rewards
+  const dailyReady = canClaimDaily();
+  container.innerHTML = `
+    <div class="card gold-border" style="text-align:center;">
+      <div style="font-size:2.4rem;">👑</div>
+      <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--gold-bright);">${getLifestyleRank()}</div>
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">Territory: ${TERRITORIES[state.territoryIdx].name} • Lifetime Earned: ${fmtMoney(state.totalEarned)}</div>
+    </div>
+
+    <div class="card gold-border">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-weight:800;font-size:0.92rem;">🎁 Daily Billionaire Bonus</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);">Current Streak: Day ${state.dailyStreak}/7</div>
+        </div>
+        <button class="btn ${dailyReady?'btn-emerald':'btn-ghost'} btn-sm" ${dailyReady?'':'disabled'} onclick="claimDailyReward()">
+          ${dailyReady ? 'Claim Bonus' : 'Claimed Today'}
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-bottom:8px;">📈 Career Statistics</div>
+      <div class="kv-row"><span>Total Taps</span><strong>${state.stats.totalTaps.toLocaleString()}</strong></div>
+      <div class="kv-row"><span>Critical Taps</span><strong>${state.stats.crits.toLocaleString()}</strong></div>
+      <div class="kv-row"><span>Net Worth</span><strong style="color:var(--gold-bright)">${fmtMoney(eco.netWorth)}</strong></div>
+      <div class="kv-row"><span>Dividends Collected</span><strong style="color:var(--emerald-bright)">${fmtMoney(state.stats.dividendsEarned)}</strong></div>
+    </div>`;
+}
+
+// ---------- GAME LOOPS & SIMULATION ----------
+
+function checkAchievements() {
+  let unlockedNew = false;
+  ACHIEVEMENTS.forEach(a => {
+    if (!state.achievements[a.id] && a.check(state)) {
+      state.achievements[a.id] = true;
+      state.cash += a.reward;
+      state.totalEarned += a.reward;
+      unlockedNew = true;
+      playBuySound();
+      showToast(`🏆 Achievement: ${a.name}! +${fmtMoney(a.reward)}`);
+    }
+  });
+  if (unlockedNew && currentTab === 'profile') renderProfileTab();
+}
+
+function tickEconomy() {
+  const dt = 0.25; // 4 ticks per second
+  const eco = calcEconomyTotals();
+  const delta = eco.netProfitPerSec * dt;
+  state.cash = Math.max(0, state.cash + delta);
+  if (delta > 0) state.totalEarned += delta;
+
+  // Combo decay
+  if (comboTimer > 0) {
+    comboTimer = Math.max(0, comboTimer - 4);
+    if (comboTimer === 0) comboCount = 0;
+    if (currentTab === 'home') updateHomeDynamics();
+  }
+
+  updateHUD();
+}
+
+function tickMarket() {
+  // Random market regime shifts
+  if (Math.random() < 0.08) {
+    const r = Math.random();
+    state.marketRegime = r < 0.55 ? 'BULL' : (r < 0.85 ? 'BEAR' : 'BOOM');
+    const headline = state.marketRegime === 'BOOM'
+      ? '🚀 MARKET SURGE! Global equities & real estate rally sharply!'
+      : state.marketRegime === 'BEAR'
+      ? '📉 Market pullback triggers defensive shift into Gold & Bonds.'
+      : NEWS_HEADLINES[Math.floor(Math.random() * NEWS_HEADLINES.length)];
+    document.getElementById('newsTickerText').textContent = headline;
+  }
+
+  const drift = state.marketRegime === 'BOOM' ? 0.012 : (state.marketRegime === 'BULL' ? 0.004 : -0.005);
+
+  MARKET_ASSET_DEFS.forEach(def => {
+    const m = state.market[def.id];
+    m.prevPrice = m.price;
+    const shock = (Math.random() - 0.495) * def.vol * 2;
+    const safeFactor = def.cat === 'Bond' || def.cat === 'Gold' ? -drift * 0.4 : drift;
+    let next = m.price * (1 + safeFactor + shock);
+    next = Math.max(def.base * 0.2, Math.min(def.base * 12, next));
+    m.price = next;
+    m.history.push(next);
+    if (m.history.length > 40) m.history.shift();
+
+    // Dividends & Bond Coupons
+    const pos = state.portfolio[def.id];
+    if (pos && pos.qty > 0 && def.div > 0) {
+      const ex = getExecutiveBonuses();
+      const divCash = pos.qty * m.price * (def.div * 0.15) * ex.reMult;
+      state.cash += divCash;
+      state.totalEarned += divCash;
+      state.stats.dividendsEarned += divCash;
+    }
+  });
+
+  // Real Estate appreciation
+  const reDrift = state.marketRegime === 'BOOM' ? 0.0025 : (state.marketRegime === 'BULL' ? 0.001 : -0.0005);
+  REAL_ESTATE_DEFS.forEach(def => {
+    const r = state.realEstate[def.id];
+    if (r && r.count > 0) {
+      r.appreciation = Math.max(0.75, Math.min(4.0, r.appreciation + reDrift + (Math.random() - 0.45) * 0.002));
+    }
+  });
+
+  checkAchievements();
+  if (currentTab === 'investments') renderInvestmentsTab();
+  if (currentTab === 'realestate') renderRealEstateTab();
+}
+
+function updateHUD() {
+  const eco = calcEconomyTotals();
+  document.getElementById('hudCash').textContent = fmtMoney(state.cash);
+  document.getElementById('hudNetWorth').textContent = fmtMoney(eco.netWorth);
+  const incEl = document.getElementById('hudIncome');
+  incEl.textContent = (eco.netProfitPerSec >= 0 ? '+' : '') + fmtMoney(eco.netProfitPerSec) + '/s';
+  incEl.className = 'hud-val ' + (eco.netProfitPerSec >= 0 ? 'val-rate' : 'val-neg');
+
+  const mb = document.getElementById('marketBadge');
+  if (state.marketRegime === 'BEAR') {
+    mb.className = 'pill-badge bear'; mb.textContent = '📉 BEAR MARKET';
+  } else if (state.marketRegime === 'BOOM') {
+    mb.className = 'pill-badge gold'; mb.textContent = '🚀 BOOM MARKET';
+  } else {
+    mb.className = 'pill-badge bull'; mb.textContent = '📈 BULL MARKET';
+  }
+
+  document.getElementById('prestigeBadge').textContent = `⚡ x${getGlobalMultiplier().toFixed(2)}`;
+  document.getElementById('soundToggle').textContent = state.settings.sound ? '🔊' : '🔇';
+  document.getElementById('profileDot').style.display = canClaimDaily() ? 'block' : 'none';
+}
+
+function renderActiveTab() {
+  if (currentTab === 'home') renderHomeTab();
+  else if (currentTab === 'businesses') renderBusinessesTab();
+  else if (currentTab === 'realestate') renderRealEstateTab();
+  else if (currentTab === 'investments') renderInvestmentsTab();
+  else if (currentTab === 'luxury') renderLuxuryTab();
+  else if (currentTab === 'portfolio') renderPortfolioTab();
+  else if (currentTab === 'profile') renderProfileTab();
+}
+
+function updateAllUI() {
+  updateHUD();
+  renderActiveTab();
+}
+
+// ---------- BOOTSTRAP ----------
+
+updateAllUI();
+checkOfflineEarnings();
+
+setInterval(tickEconomy, 250);
+setInterval(tickMarket, 2500);
+setInterval(saveGame, 5000);
+setInterval(() => {
+  // Refresh active tab button affordability highlights cleanly every 1s
+  if (currentTab !== 'investments') renderActiveTab();
+}, 1000);
+
+window.addEventListener('beforeunload', saveGame);
+</script>
+</body>
+</html>
